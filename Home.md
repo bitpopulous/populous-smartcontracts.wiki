@@ -3,7 +3,6 @@
 ## Install
 * Install Truffle globally with `npm install -g truffle`
 * Clone the repo and cd to repo dir
-* Run `npm install`
 * Edit `truffle.js` to setup your node's configuration
 
 ## Deploy
