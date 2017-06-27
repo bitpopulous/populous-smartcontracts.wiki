@@ -10,3 +10,4 @@
 * `truffle test`
 * `truffle migrate`
 * Copy contracts' ABI files from `build/contracts` folder to EthComm's `contracts` folder.
+* Restart EthComm
