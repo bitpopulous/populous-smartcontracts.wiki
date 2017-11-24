@@ -2,8 +2,33 @@
 ##### Table of Contents  
 * [AccessManager.sol](#accessmanagersol)
   * [AccessManager()](#accessmanager)
+  * [changeServer()](#changeserver)
+  * [changePopulous()](#changepopulous)
+  * [isServer()](#isserver)
+  * [isGuardian()](#isguardian)
+  * [isPopulous()](#ispopulous)
 
-
+* [CrowdSale.sol](#crowdsalesol)
+  * [CrowdSale()](#crowdsale)
+  * [checkDeadline()](#checkdeadline)
+  * [setBidderHasReceivedTokensBack()](#setbidderhasreceivedtokensback)
+  * [setPaidAmount()](#setpaidamount)
+  * [createGroup()](#creategroup)
+  * [bid()](#bid)
+  * [initialBid()](#initialbid)
+  * [borrowerChooseWinner()](#borrowerchoosewinner)
+  * [waitingForPayment()](#waitingforpayment)
+  * [_waitingForPayment()](#_waitingforpayment)
+  * [setSentToBeneficiary()](#senttobeneficiary)
+  * [setSentToLosingGroups()](#setsenttolosinggroups)
+  * [setSentToWinnerGroup()](#setsenttowinnergroup)
+  * [getStatus()](#getstatus)
+  * [getGroupsCount()](#getgroupscount)
+  * [getGroup()](#getgroup)
+  * [getGroupBidder()](#getgroupbidder)
+  * [findBidder()](#findbidder)
+  * [findBidder()](#findbidder)
+  * [getAmountForBeneficiary()](#getamountforbeneficiary)
 
 
 
