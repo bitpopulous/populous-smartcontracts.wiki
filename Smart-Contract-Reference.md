@@ -12,7 +12,7 @@
 
 
 
-### **Accessmanager**
+### **AccessManager**
 
 ``function AccessManager(address _server, address _guardian)``
  
