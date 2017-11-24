@@ -44,7 +44,7 @@ none
 
 
 
-**AccessManager.changeServer**
+### **changeServer**
 
 ``function changeServer(address _server)``
  
