@@ -276,288 +276,510 @@ none
 
 **Example**
 
+***
 
 
-### **setPaidAmount(uint _paidAmount)**
+### **setPaidAmount**
+
+function setPaidAmount(uint _paidAmount)
 
 This method is called when we want to set the paidAmount and restricted to populous.
-Accessibility
+
+**Accessibility**
+
 Public
-Conditions
+
+**Conditions**
+
 The msg.sender address must be = populous address set in AccessManager.sol smart contract.
-Parameters
+
+**Parameters**
+
 1.	Number _paidAmount - The amount paid.
-Returns
+
+**Returns**
+
 none
-Example
+
+**Example**
+
+***
 
 
-createGroup
+
+### **createGroup**
+
 function createGroup(string _name, uint _goal)
+
 This method is called when we want to create a new bidding group for bidders to bid to fund an invoice and assigns the group an index in the collection of groups.
-Accessibility
+
+**Accessibility**
+
 Private
-Conditions
+
+**Conditions**
+
 The crowdsale deadline must have not reached.
-The group goal must be greater than or equal to the funding goal of the crowdsale
+
+The group goal must be greater than or equal to the funding goal of the crowdsale.
+
 The group goal must be less than or equal to the invoice amount.
-Parameters
+
+**Parameters**
 1.	String _name - The group name.
 2.	Number _goal - The fund raising goal of the created bidding group.
-Returns
+
+**Returns**
 1.	Number err – 0 or 1 implying absence of presence of an error.
 2.	Number groupIndex - The returned group index/location in a collection of other groups.
-Example
+
+**Example**
 
 
+***
 
-bid
+
+### **bid**
 function bid(uint groupIndex, bytes32 bidderId, string name, uint value)
+
 This method is called when a bidder wants to place a bid as part of an investor group in an ongoing crowdsale.
-Accessibility
+
+**Accessibility**
+
 Public
-Conditions
+
+**Conditions**
+
 The msg.sender address must be = populous address set in AccessManager.sol smart contract.
+
 The value parameter or bid amount must not be = 0.
+
 The group goal must not be = 0.
+
 The crowdsale deadline must have not reached.
-Parameters
+
+**Parameters**
 1.	Number groupIndex - The index/location of a group in a set of groups.
 2.	String bidderId – The bidder id
 3.	String name – The bidder name.
 4.	Number value - The bid value.
-Returns
+
+**Returns**
+
 1.	Number err – 0 or 1 implying absence of presence of an error.
 2.	Number finalValue - The sum of all bidder's bids value form group.
 3.	Number groupGoal – The group goal
 4.	Boolean goalReached – true/false for group goal reached or not reached after bid.
-Example
+
+**Example**
+
+
+***
 
 
 
+### **initialBid**
 
-initialBid
 function initialBid (string groupName, uint goal, bytes32 bidderId, string name, uint value)
+
 This method is called when a first time bidder wants to place a bid. A new group is created using the private createGroup() function if they do not belong to a group. This ensures investor groups are created only for the purpose of placing bids. This function creates a group if the bidder is not found in an existing group and calls the bid() function.
-Accessibility
+
+**Accessibility**
+
 Public
-Conditions
+
+**Conditions**
+
 See findBidder() function
+
 See createGroup() function
+
 See bid() function
-Parameters
+
+**Parameters**
 1.	String groupName - The name of the new investor group to be created.
 2.	Number goal - The group funding goal.
 3.	String bidderId – The bidder id
 4.	String name – The bidder name.
 5.	Number value - The bid value.
-Returns
+
+**Returns**
 1.	Number err – 0 or 1 implying absence of presence of an error.
 2.	Number finalValue - The sum of all bidder's bids value form group.
 3.	Number groupGoal – The group goal
 4.	Boolean goalReached – true/false for group goal reached or not reached after bid.
-Example
+
+**Example**
+
+***
 
 
-borrowerChooseWinner
+### **borrowerChooseWinner**
+
 function borrowerChooseWinner(uint groupIndex)
+
 This method is called to allow a borrower to choose a bid winner group and checks amount raised from that group is > 0.
-Accessibility
+
+**Accessibility**
+
 Public
-Conditions
+
+**Conditions**
+
 The crowdsale deadline must have not reached.
+
 The msg.sender address must be = _server address set in AccessManager.sol smart contract.
-Parameters
+
+**Parameters**
+
 1.	Number _groupIndex - The selected index/location of the group in the groups array.
-Returns
+
+**Returns**
+
 none
-Example
+
+**Example**
+
+***
 
 
 
-waitingForPayment
+### **waitingForPayment**
+
 function waitingForPayment()
+
 This method calls the _waitingForPayment method.
-Accessibility
+
+**Accessibility**
+
 Public
-Conditions
+
+**Conditions**
+
 The msg.sender address must be = _server address set in AccessManager.sol smart contract.
-Parameters
+
+**Parameters**
+
 none
-Returns
+
+**Returns**
+
 none
-Example
+
+**Example**
 
 
+***
 
-_waitingForPayment
+### **_waitingForPayment**
+
 function _waitingForPayment()
+
 This method is called to set the status of a crowdsale to a state of '_waitingForPayment'.
-Accessibility
+
+**Accessibility**
+
 Private
-Conditions
-CrowdSale status must be closed
-Parameters
+
+**Conditions**
+
+CrowdSale status must be closed.
+
+**Parameters**
+
 none
-Returns
+
+**Returns**
+
 none
-Example
+
+**Example**
 
 
-sentToBeneficiary
+
+***
+
+
+### **sentToBeneficiary**
+
 function sentToBeneficiary()
+
 This method is called to set the 'sentToBeneficiary' boolean variable to true.
-Accessibility
+
+**Accessibility**
+
 Public
-Conditions
+
+**Conditions**
+
 The msg.sender address must be = populous address set in AccessManager.sol smart contract.
 There must be at least one bidding group in the crowdsale.
-Parameters
+
+**Parameters**
+
 none
-Returns
+
+**Returns**
+
 none
-Example
+
+**Example**
+
+***
 
 
-setSentToLosingGroups
+### **setSentToLosingGroups**
+
 function setSentToLosingGroups()
+
 This method is called to set the 'setSentToLosingGroups' boolean variable to true.
-Accessibility
+
+**Accessibility**
+
 Private
-Conditions
+
+**Conditions**
+
 none
-Parameters
+
+**Parameters**
+
 none
-Returns
+
+**Returns**
+
 none
-Example
+
+**Example**
+
+***
 
 
-setSentToWinnerGroup 
+**setSentToWinnerGroup **
+
 function setSentToWinnerGroup()
+
 This method is called to set the 'sentToWinnerGroup' boolean variable to true. Sets the status of the crowdsale to completed. Sets the boolean 'hasReceivedTokensBack' variable of the winning group to true.
-Accessibility
+
+**Accessibility**
+
 Private
-Conditions
+
+**Conditions**
+
+
 none
-Parameters
+
+**Parameters**
+
 none
+
 Returns
+
 none
-Example
+**Example**
+
+***
 
 
+### **getStatus**
 
-getStatus
 function getStatus()
+
 This method is called to get the current crowdsale status.
-Accessibility
+
+**Accessibility**
+
 Public
-Conditions
+
+**Conditions**
+
 none
-Parameters
+
+**Parameters**
 none
-Returns
+
+**Returns**
+
 1.	Number status – The crowdsale status. 
-Example
+**Example**
+
+***
 
 
-getGroupsCount
+### **getGroupsCount**
+
 function getGroupsCount()
+
 This method is called to get the number of groups in the groups array.
-Accessibility
+
+**Accessibility**
+
 Public
-Conditions
+
+**Conditions**
+
 none
-Parameters
+
+**Parameters**
+
 none
-Returns
+
+**Returns**
+
 1.	Number status – The total number of created groups in the crowdsale. 
-Example
+
+**Example**
+
+***
 
 
-getGroup 
+### **getGroup **
+
 function getGroup(uint groupIndex)
+
 This method is called to get the details of a group located by its index/location in the group array. 
-Accessibility
+
+**Accessibility**
+
 Public
-Conditions
+
+**Conditions**
+
 none
-Parameters
+
+**Parameters**
+
 1.	Number groupIndex – The group index in the groups array.
-Returns
+
+**Returns**
 1.	String name – The group name
 2.	Number goal – The groups’ funding goal.
 3.	Number biddersCount – The number of bidders in the group.
 4.	Number amountRaised – The total amount raised by bidders bids in the group.
 5.	Boolean hasReceivedTokensBack - A boolean value to indicate whether the loosing group has received a refund of their tokens.
-Example
+
+**Example**
 
 
-getGroupBidder 
+***
+
+### **getGroupBidder **
+
 function getGroupBidder(uint groupIndex, uint bidderIndex)
+
 This method is called to get the details of a bidder located by the bidderIndex in a group. 
-Accessibility
+
+**Accessibility**
+
 Public
-Conditions
+
+**Conditions**
+
 none
-Parameters
+
+**Parameters**
+
 1.	Number groupIndex – The group index in the groups array.
 2.	Number bidderIndex – The bidder location/index in group bidders array.
-Returns
+
+**Returns**
+
 1.	String bidderId – The bidder id.
 2.	String name – The bidder name.
 3.	Number bidAmount – The amount placed in bid by bidder.
 4.	Boolean hasReceivedTokensBack - A boolean value to indicate whether the loosing group has received a refund of their tokens.
-Example
+
+**Example**
+
+***
 
 
 
 
-findBidder
+### **findBidder**
+
 function findBidder(bytes32 bidderId)
+
 This method is called to find a bidder in a list of bidders with bidder id.
-Accessibility
+
+**Accessibility**
+
 Public
-Conditions
+
+**Conditions**
+
 none
-Parameters
+
+**Parameters**
+
 1.	String bidderId – The bidderId
-Returns
+
+**Returns**
+
 1.	Number err - 0 or 1 implying absence or presence of error.
 2.	Number bidderIndex - The location of the bidder in bidders array.
 3.	Number groupIndex - The location of the bidders group in the groups array.
-Example
+
+**Example**
+
+***
 
 
-findBidder
+**findBidder**
+
 function findBidder(uint groupIndex, bytes32 bidderId)
+
 This method is called to find a bidder in a list of bidders with bidder id and and group index as method arguments.
-Accessibility
+
+**Accessibility**
+
 Public
-Conditions
+
+**Conditions**
+
 none
-Parameters
+
+**Parameters**
+
 1.	String bidderId – The bidderId
 2.	Number groupIndex - The location of a group in the groups array.
-Returns
+
+**Returns**
+
 1.	Number err - 0 or 1 implying absence or presence of error. 
 2.	Number bidderIndex - The location of the bidder in bidders array.
-Example
+
+**Example**
+
+***
 
 
 
-getAmountForBeneficiary
+### **getAmountForBeneficiary**
+
 function getAmountForBeneficiary()
-This method gets beneficiary's token amount after bidding is closed.
-Accessibility
-Public
-Conditions
-The crowdsale status = closed
-sentToBeneficiary = false
-Parameters
-none
-Returns
-1.	Number err - 0 or 1 implying absence or presence of error. 
-Example
 
+This method gets beneficiary's token amount after bidding is closed.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+The crowdsale status = closed
+
+sentToBeneficiary = false
+
+**Parameters**
+
+none
+
+**Returns**
+
+1.	Number err - 0 or 1 implying absence or presence of error. 
+
+**Example**
+
+***
