@@ -12,7 +12,7 @@
 
 
 
-[AccessManager](#accessmanager)
+**AccessManager.Aaccessmanager**
 ``function AccessManager(address _server, address _guardian)``
  
 This method is a constructor, called when deploying the AccessManager.sol smart contract and sets the server and guardian addresses when the contract is deployed.
