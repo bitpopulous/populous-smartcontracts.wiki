@@ -1,7 +1,10 @@
 
 **AccessManager.sol**
 
+
+
 **AccessManager**
+
 function AccessManager(address _server, address _guardian)
  
 This method is a constructor, called when deploying the AccessManager.sol smart contract and sets the server and guardian addresses when the contract is deployed.
@@ -28,79 +31,144 @@ none
 
 
 
+
 **changeServer**
-function changeServer(address _server) 
+
+function changeServer(address _server)
+ 
 This method is called when we want to modify the guardian address that is set by the constructor.
+
 **Accessibility**
+
 Public
+
 **Conditions**
+
 none
+
 **Parameters**
+
 1.	String _guardian – The new address to set as the guardian.
+
 **Returns**
+
 none
+
 **Example**
 
+
+
 **changePopulous**
+
 function changePopulous(address _populous) 
+
 This method is called when we want to modify the populous contract address.
+
 **Accessibility**
+
 Public
+
 **Conditions**
+
 Msg.sender address must be the same as _guardian address. 
+
 **Parameters**
+
 1.	String _populous – The address to set as populous.
+
 **Returns**
+
 none
+
 **Example**
+
+
 
 
 **isServer**
+
 function isServer(address sender) 
+
 This is a constant method called when we want to check if an address is the _server address set by the constructor when deploying the contract.
+
 **Accessibility**
+
 Public
+
 **Conditions**
+
 none
+
 **Parameters**
+
 1.	String sender – The address to check.
+
 **Returns**
+
 Boolean – true/false
+
+**Example**
+
+
+
+**isGuardian**
+
+function isGuardian(address sender)
+
+This is a constant method called when we want to check if an address is the _guardian address set by the constructor when deploying the contract.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1.	String sender – The address to check.
+
+**Returns**
+
+Boolean – true/false
+
 **Example**
 
 
 
 
+**isPopulous**
 
-isGuardian
-function isGuardian(address sender)
-This is a constant method called when we want to check if an address is the _guardian address set by the constructor when deploying the contract.
-Accessibility
-Public
-Conditions
-none
-Parameters
-1.	String sender – The address to check.
-Returns
-Boolean – true/false
-Example
-
-
-
-isPopulous
 function isPopulous(address sender)
-This is a constant method called when we want to check if an address is the populous address set by the changePopulous function.
-Accessibility
-Public
-Conditions
-none
-Parameters
-1.	String sender – The address to check.
-Returns
-Boolean – true/false
-Example
 
-Crowdsale.sol
+This is a constant method called when we want to check if an address is the populous address set by the changePopulous function.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1.	String sender – The address to check.
+**Returns**
+
+Boolean – true/false
+
+**Example**
+
+
+
+
+**Crowdsale.sol**
+
+
+**Crowdsale**
+
 function Crowdsale(
 	            address _accessManager,
 	            bytes32 _currencySymbol,
@@ -111,12 +179,18 @@ function Crowdsale(
 	            uint _fundingGoal,
 	            uint _platformTaxPercent,
 	            string _signedDocumentIPFSHash)
+
 This method is called when we want to deploy the crowdsale smart contract for an invoice auction.
-Accessibility
+
+**Accessibility**
+
 Public
-Conditions
+
+**Conditions**
+
 The AccessManager.sol smart contract is already deployed.
-Parameters
+
+**Parameters**
 1.	String _accessManager – The address of an access manager contract instance.
 2.	String _currencySymbol - The currency symbol, e.g., GBP.
 3.	String _borrowerId - The unique borrower ID.
@@ -126,24 +200,39 @@ Parameters
 7.	Number _fundingGoal - An integer for the funding goal of the borrower.
 8.	Number _platformTaxPercent - An integer for the percentage charged by the platform
 9.	String _signedDocumentIPFSHash - The hash of related invoice documentation saved on IPFS.
-Returns
+
+**Returns**
+
 none
-Example
+
+**Example**
 
 
 
-checkDeadline
+
+**checkDeadline**
+
 function checkDeadline()
+
 This method is called when we want to check if a crowdsale has reached its deadline. Default deadline is 24 hours from contract deplyment.
-Accessibility
+
+**Accessibility**
+
 Public
-Conditions
+
+**Conditions**
+
 none
-Parameters
+
+**Parameters**
+
 none
-Returns
+
+**Returns**
+
 Boolean – true/false
-Example
+
+**Example**
 
 
 setBidderHasReceivedTokensBack
