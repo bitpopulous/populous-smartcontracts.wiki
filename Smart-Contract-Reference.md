@@ -259,20 +259,27 @@ function setBidderHasReceivedTokensBack(uint groupIndex, uint bidderIndex)
 This method is called when we want to set the 'hasReceivedTokensBack' for a bidder denoting they have received token refund and is restricted to populous.
 
 **Accessibility**
+
 Public
+
 **Conditions**
+
 The msg.sender address must be = populous address set in AccessManager.sol smart contract.
-Parameters
+
+**Parameters**
 1.	Number groupIndex - The group id in a set of groups.
 2.	Number bidderIndex - The bidder id in a set of bidders within a group.
-Returns
+
+**Returns**
+
 none
-Example
+
+**Example**
 
 
 
-setPaidAmount
-function setPaidAmount(uint _paidAmount)
+### **setPaidAmount(uint _paidAmount)**
+
 This method is called when we want to set the paidAmount and restricted to populous.
 Accessibility
 Public
