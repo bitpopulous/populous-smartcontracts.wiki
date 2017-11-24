@@ -12,7 +12,7 @@
 
 
 
-### **AccessManager.Aaccessmanager**
+### **Accessmanager**
 
 ``function AccessManager(address _server, address _guardian)``
  
