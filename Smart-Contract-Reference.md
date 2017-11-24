@@ -564,7 +564,7 @@ none
 ***
 
 
-**setSentToWinnerGroup **
+### **setSentToWinnerGroup**
 
 function setSentToWinnerGroup()
 
@@ -643,7 +643,7 @@ none
 ***
 
 
-### **getGroup **
+### **getGroup**
 
 function getGroup(uint groupIndex)
 
@@ -673,7 +673,7 @@ none
 
 ***
 
-### **getGroupBidder **
+### **getGroupBidder**
 
 function getGroupBidder(uint groupIndex, uint bidderIndex)
 
@@ -735,7 +735,7 @@ none
 ***
 
 
-**findBidder**
+### **findBidder**
 
 function findBidder(uint groupIndex, bytes32 bidderId)
 
