@@ -30,6 +30,9 @@ none
 **Example**
 
 
+***
+
+
 
 
 ### **changeServer**
@@ -57,8 +60,10 @@ none
 **Example**
 
 
+***
 
-**changePopulous**
+
+### **changePopulous**
 
 function changePopulous(address _populous) 
 
@@ -81,6 +86,8 @@ Msg.sender address must be the same as _guardian address.
 none
 
 **Example**
+
+***
 
 
 
