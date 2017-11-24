@@ -32,7 +32,7 @@ none
 
 
 
-**changeServer**
+### **changeServer**
 
 function changeServer(address _server)
  
