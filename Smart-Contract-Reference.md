@@ -2,17 +2,28 @@
 **AccessManager.sol**
 
 **AccessManager**
-function AccessManager(address _server, address _guardian) 
+function AccessManager(address _server, address _guardian)
+ 
 This method is a constructor, called when deploying the AccessManager.sol smart contract and sets the server and guardian addresses when the contract is deployed.
+
 **Accessibility**
+
 Public
+
 **Conditions**
+
 none
+
 **Parameters**
+
 1.	String _server - The address to set as the server
+
 2.	String _guardian - The address to set as the guardian.
+
 **Returns**
+
 none
+
 **Example**
 
 
