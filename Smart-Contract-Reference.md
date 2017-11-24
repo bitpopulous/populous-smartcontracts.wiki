@@ -92,7 +92,7 @@ none
 
 
 
-**isServer**
+### **isServer**
 
 function isServer(address sender) 
 
@@ -117,8 +117,10 @@ Boolean – true/false
 **Example**
 
 
+***
 
-**isGuardian**
+
+### **isGuardian**
 
 function isGuardian(address sender)
 
@@ -143,9 +145,11 @@ Boolean – true/false
 **Example**
 
 
+***
 
 
-**isPopulous**
+
+### **isPopulous**
 
 function isPopulous(address sender)
 
@@ -169,12 +173,14 @@ Boolean – true/false
 **Example**
 
 
+***
 
 
-**Crowdsale.sol**
+
+# **Crowdsale.sol**
 
 
-**Crowdsale**
+### **Crowdsale**
 
 function Crowdsale(
 	            address _accessManager,
@@ -214,10 +220,12 @@ none
 
 **Example**
 
+***
 
 
 
-**checkDeadline**
+
+### **checkDeadline**
 
 function checkDeadline()
 
@@ -241,8 +249,10 @@ Boolean – true/false
 
 **Example**
 
+***
 
-setBidderHasReceivedTokensBack
+
+**### setBidderHasReceivedTokensBack**
 function setBidderHasReceivedTokensBack(uint groupIndex, uint bidderIndex)
 This method is called when we want to set the 'hasReceivedTokensBack' for a bidder denoting they have received token refund and is restricted to populous.
 Accessibility
