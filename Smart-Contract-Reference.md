@@ -468,7 +468,7 @@ The crowdsale deadline must have not reached.
 1.	uint8 err – 0 or 1 implying absence of presence of an error.
 2.	uint finalValue - The sum of all bidder's bids value form group.
 3.	uint groupGoal – The group goal
-4.	boolean goalReached – true/false for group goal reached or not reached after bid.
+4.	Boolean goalReached – true/false for group goal reached or not reached after bid.
 
 **Example**
 
@@ -508,7 +508,7 @@ See bid() function
 1.	uint8 err – 0 or 1 implying absence of presence of an error.
 2.	uint finalValue - The sum of all bidder's bids value form group.
 3.	uint groupGoal – The group goal
-4.	boolean goalReached – true/false for group goal reached or not reached after bid.
+4.	Boolean goalReached – true/false for group goal reached or not reached after bid.
 
 **Example**
 
@@ -777,7 +777,7 @@ none
 2.	uint goal – The groups’ funding goal.
 3.	uint biddersCount – The number of bidders in the group.
 4.	uint amountRaised – The total amount raised by bidders bids in the group.
-5.	boolean hasReceivedTokensBack - A boolean value to indicate whether the loosing group has received a refund of their tokens.
+5.	Boolean hasReceivedTokensBack - A boolean value to indicate whether the loosing group has received a refund of their tokens.
 
 **Example**
 
@@ -811,7 +811,7 @@ none
 1.	bytes32 bidderId – The bidder id.
 2.	string name – The bidder name.
 3.	uint bidAmount – The amount placed in bid by bidder.
-4.	boolean hasReceivedTokensBack - A boolean value to indicate whether the loosing group has received a refund of their tokens.
+4.	Boolean hasReceivedTokensBack - A boolean value to indicate whether the loosing group has received a refund of their tokens.
 
 **Example**
 
