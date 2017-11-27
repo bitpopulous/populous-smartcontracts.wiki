@@ -907,9 +907,11 @@ none
 
 **Returns**
 
-1.	uint8 err - 0 or 1 implying absence or presence of error. 
+1.	uint8 err - 0 or 1 implying absence or presence of error.
+2. uint amount - the total bid amount.
 
-2.      uint amount - the amount.
+
+
 
 **Example**
 
