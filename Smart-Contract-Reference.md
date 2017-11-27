@@ -30,6 +30,10 @@
   * [findBidder()](#findbidder)
   * [getAmountForBeneficiary()](#getamountforbeneficiary)
 
+* [CrowdsaleManager.sol](#crowdsalemanagersol)
+  * [CrowdsaleManager()](#crowdsalemanager)
+  * [createCrowdsale()](#createcrowdsale)
+
 
 
 
@@ -813,6 +817,36 @@ none
 **Returns**
 
 1.	Number err - 0 or 1 implying absence or presence of error. 
+
+**Example**
+
+***
+
+
+
+### **CrowdsaleManager**
+
+```js
+function CrowdsaleManager(address _accessManager)
+```
+
+This method is a constructor, called when deploying the CrowdsaleManager.sol smart contract. It sets the withAccessManager contract address when this contract is deployed.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1.	address _accessManager links withAccessManager smart contract with an address.
+
+**Returns**
+
+none
 
 **Example**
 
