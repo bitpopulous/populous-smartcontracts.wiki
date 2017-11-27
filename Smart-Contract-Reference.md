@@ -3,6 +3,7 @@
 * [AccessManager.sol](#accessmanagersol)
   * [AccessManager()](#accessmanager)
   * [changeServer()](#changeserver)
+  * [changeGuardian()](#changeguardian)
   * [changePopulous()](#changepopulous)
   * [isServer()](#isserver)
   * [isGuardian()](#isguardian)
@@ -41,8 +42,6 @@
 
 
 
-
-
 # **AccessManager.sol**
 
 
@@ -65,9 +64,9 @@ none
 
 **Parameters**
 
-1.	String _server - The address to set as the server
+1.	address _server - The address to set as the server
 
-2.	String _guardian - The address to set as the guardian.
+2.	address _guardian - The address to set as the guardian.
 
 **Returns**
 
@@ -87,6 +86,36 @@ none
 function changeServer(address _server)
 ```
  
+This method is called when we want to modify the server address that is set by the constructor.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1.	address _server – The new address to set as the server.
+
+**Returns**
+
+none
+
+**Example**
+
+
+***
+
+
+### **changeGuardian**
+
+```js
+function changeGuardian(address _guardian)
+```
+ 
 This method is called when we want to modify the guardian address that is set by the constructor.
 
 **Accessibility**
@@ -99,7 +128,7 @@ none
 
 **Parameters**
 
-1.	String _guardian – The new address to set as the guardian.
+1.	address _guardian – The new address to set as the guardian.
 
 **Returns**
 
@@ -109,7 +138,6 @@ none
 
 
 ***
-
 
 ### **changePopulous**
 
@@ -129,7 +157,7 @@ Msg.sender address must be the same as _guardian address.
 
 **Parameters**
 
-1.	String _populous – The address to set as populous.
+1.	address _populous – The address to set as populous.
 
 **Returns**
 
@@ -160,7 +188,7 @@ none
 
 **Parameters**
 
-1.	String sender – The address to check.
+1.	address sender – The address to check.
 
 **Returns**
 
@@ -191,7 +219,7 @@ none
 
 **Parameters**
 
-1.	String sender – The address to check.
+1.	address sender – The address to check.
 
 **Returns**
 
@@ -222,7 +250,7 @@ none
 
 **Parameters**
 
-1.	String sender – The address to check.
+1.	address sender – The address to check.
 **Returns**
 
 Boolean – true/false
@@ -264,15 +292,15 @@ Public
 The AccessManager.sol smart contract is already deployed.
 
 **Parameters**
-1.	String _accessManager – The address of an access manager contract instance.
-2.	String _currencySymbol - The currency symbol, e.g., GBP.
-3.	String _borrowerId - The unique borrower ID.
-4.	String _invoiceId - The unique invoice ID.
-5.	String _invoiceNumber - The unique invoice number.
-6.	Number _invoiceAmount – An integer for the invoice amount.
-7.	Number _fundingGoal - An integer for the funding goal of the borrower.
-8.	Number _platformTaxPercent - An integer for the percentage charged by the platform
-9.	String _signedDocumentIPFSHash - The hash of related invoice documentation saved on IPFS.
+1.	address _accessManager – The address of an access manager contract instance.
+2.	bytes32 _currencySymbol - The currency symbol, e.g., GBP.
+3.	bytes32 _borrowerId - The unique borrower ID.
+4.	bytes32 _invoiceId - The unique invoice ID.
+5.	string _invoiceNumber - The unique invoice number.
+6.	uint _invoiceAmount – An integer for the invoice amount.
+7.	uint _fundingGoal - An integer for the funding goal of the borrower.
+8.	uint _platformTaxPercent - An integer for the percentage charged by the platform
+9.	string _signedDocumentIPFSHash - The hash of related invoice documentation saved on IPFS.
 
 **Returns**
 
@@ -331,8 +359,8 @@ Public
 The msg.sender address must be = populous address set in AccessManager.sol smart contract.
 
 **Parameters**
-1.	Number groupIndex - The group id in a set of groups.
-2.	Number bidderIndex - The bidder id in a set of bidders within a group.
+1.	uint groupIndex - The group id in a set of groups.
+2.	uint bidderIndex - The bidder id in a set of bidders within a group.
 
 **Returns**
 
@@ -361,7 +389,7 @@ The msg.sender address must be = populous address set in AccessManager.sol smart
 
 **Parameters**
 
-1.	Number _paidAmount - The amount paid.
+1.	uint _paidAmount - The amount paid.
 
 **Returns**
 
@@ -394,12 +422,12 @@ The group goal must be greater than or equal to the funding goal of the crowdsal
 The group goal must be less than or equal to the invoice amount.
 
 **Parameters**
-1.	String _name - The group name.
-2.	Number _goal - The fund raising goal of the created bidding group.
+1.	sring _name - The group name.
+2.	uint _goal - The fund raising goal of the created bidding group.
 
 **Returns**
-1.	Number err – 0 or 1 implying absence of presence of an error.
-2.	Number groupIndex - The returned group index/location in a collection of other groups.
+1.	uint err – 0 or 1 implying absence of presence of an error.
+2.	uint groupIndex - The returned group index/location in a collection of other groups.
 
 **Example**
 
@@ -430,17 +458,17 @@ The group goal must not be = 0.
 The crowdsale deadline must have not reached.
 
 **Parameters**
-1.	Number groupIndex - The index/location of a group in a set of groups.
-2.	String bidderId – The bidder id
-3.	String name – The bidder name.
-4.	Number value - The bid value.
+1.	uint groupIndex - The index/location of a group in a set of groups.
+2.	bytes32 bidderId – The bidder id
+3.	string name – The bidder name.
+4.	uint value - The bid value.
 
 **Returns**
 
-1.	Number err – 0 or 1 implying absence of presence of an error.
-2.	Number finalValue - The sum of all bidder's bids value form group.
-3.	Number groupGoal – The group goal
-4.	Boolean goalReached – true/false for group goal reached or not reached after bid.
+1.	uint err – 0 or 1 implying absence of presence of an error.
+2.	uint finalValue - The sum of all bidder's bids value form group.
+3.	uint groupGoal – The group goal
+4.	boolean goalReached – true/false for group goal reached or not reached after bid.
 
 **Example**
 
@@ -470,17 +498,17 @@ See createGroup() function
 See bid() function
 
 **Parameters**
-1.	String groupName - The name of the new investor group to be created.
-2.	Number goal - The group funding goal.
-3.	String bidderId – The bidder id
-4.	String name – The bidder name.
-5.	Number value - The bid value.
+1.	string groupName - The name of the new investor group to be created.
+2.	uint goal - The group funding goal.
+3.	bytes32 bidderId – The bidder id
+4.	string name – The bidder name.
+5.	uint value - The bid value.
 
 **Returns**
-1.	Number err – 0 or 1 implying absence of presence of an error.
-2.	Number finalValue - The sum of all bidder's bids value form group.
-3.	Number groupGoal – The group goal
-4.	Boolean goalReached – true/false for group goal reached or not reached after bid.
+1.	uint err – 0 or 1 implying absence of presence of an error.
+2.	uint finalValue - The sum of all bidder's bids value form group.
+3.	uint groupGoal – The group goal
+4.	boolean goalReached – true/false for group goal reached or not reached after bid.
 
 **Example**
 
@@ -507,7 +535,7 @@ The msg.sender address must be = _server address set in AccessManager.sol smart 
 
 **Parameters**
 
-1.	Number _groupIndex - The selected index/location of the group in the groups array.
+1.	uint _groupIndex - The selected index/location of the group in the groups array.
 
 **Returns**
 
@@ -689,7 +717,7 @@ none
 
 **Returns**
 
-1.	Number status – The crowdsale status. 
+1.	uint8 status – The crowdsale status. 
 **Example**
 
 ***
@@ -717,7 +745,7 @@ none
 
 **Returns**
 
-1.	Number status – The total number of created groups in the crowdsale. 
+1.	uint count – The total number of created groups in the crowdsale. 
 
 **Example**
 
@@ -742,14 +770,14 @@ none
 
 **Parameters**
 
-1.	Number groupIndex – The group index in the groups array.
+1.	uint groupIndex – The group index in the groups array.
 
 **Returns**
-1.	String name – The group name
-2.	Number goal – The groups’ funding goal.
-3.	Number biddersCount – The number of bidders in the group.
-4.	Number amountRaised – The total amount raised by bidders bids in the group.
-5.	Boolean hasReceivedTokensBack - A boolean value to indicate whether the loosing group has received a refund of their tokens.
+1.	string name – The group name
+2.	uint goal – The groups’ funding goal.
+3.	uint biddersCount – The number of bidders in the group.
+4.	uint amountRaised – The total amount raised by bidders bids in the group.
+5.	boolean hasReceivedTokensBack - A boolean value to indicate whether the loosing group has received a refund of their tokens.
 
 **Example**
 
@@ -775,15 +803,15 @@ none
 
 **Parameters**
 
-1.	Number groupIndex – The group index in the groups array.
-2.	Number bidderIndex – The bidder location/index in group bidders array.
+1.	uint groupIndex – The group index in the groups array.
+2.	uint bidderIndex – The bidder location/index in group bidders array.
 
 **Returns**
 
-1.	String bidderId – The bidder id.
-2.	String name – The bidder name.
-3.	Number bidAmount – The amount placed in bid by bidder.
-4.	Boolean hasReceivedTokensBack - A boolean value to indicate whether the loosing group has received a refund of their tokens.
+1.	bytes32 bidderId – The bidder id.
+2.	string name – The bidder name.
+3.	uint bidAmount – The amount placed in bid by bidder.
+4.	boolean hasReceivedTokensBack - A boolean value to indicate whether the loosing group has received a refund of their tokens.
 
 **Example**
 
@@ -810,13 +838,13 @@ none
 
 **Parameters**
 
-1.	String bidderId – The bidderId
+1.	bytes32 bidderId – The bidderId
 
 **Returns**
 
-1.	Number err - 0 or 1 implying absence or presence of error.
-2.	Number bidderIndex - The location of the bidder in bidders array.
-3.	Number groupIndex - The location of the bidders group in the groups array.
+1.	uint8 err - 0 or 1 implying absence or presence of error.
+2.	uint bidderIndex - The location of the bidder in bidders array.
+3.	uint groupIndex - The location of the bidders group in the groups array.
 
 **Example**
 
@@ -841,13 +869,13 @@ none
 
 **Parameters**
 
-1.	String bidderId – The bidderId
-2.	Number groupIndex - The location of a group in the groups array.
+1.	bytes32 bidderId – The bidderId
+2.	uint groupIndex - The location of a group in the groups array.
 
 **Returns**
 
-1.	Number err - 0 or 1 implying absence or presence of error. 
-2.	Number bidderIndex - The location of the bidder in bidders array.
+1.	uint8 err - 0 or 1 implying absence or presence of error. 
+2.	uint bidderIndex - The location of the bidder in bidders array.
 
 **Example**
 
@@ -879,7 +907,9 @@ none
 
 **Returns**
 
-1.	Number err - 0 or 1 implying absence or presence of error. 
+1.	uint8 err - 0 or 1 implying absence or presence of error. 
+
+2.      uint amount - the amount.
 
 **Example**
 
@@ -1056,3 +1086,12 @@ Boolean success - true/false
 **Example**
 
 ***
+
+
+
+
+
+
+
+
+
