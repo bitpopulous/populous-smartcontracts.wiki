@@ -986,11 +986,11 @@ Public
 
 **Conditions**
 
-This method only permit populous to use it and would only work if token balance of populous is more than the requested destroy amount.
+This method only permits populous to use it and would only work if token balance of populous is more than the requested destroy amount.
 
 **Parameters**
 
-1. uint amount - The amount of tokens to create.
+1. uint amount - The amount of tokens to destroy.
 
 **Returns**
 
