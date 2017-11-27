@@ -40,6 +40,8 @@
   * [mintTokens()](#minttokens)
   * [destroyTokens()](#destroytokens)
 
+* [DepositContract.sol](#depositcontractsol)
+  
 
 
 # **AccessManager.sol**
@@ -1097,6 +1099,39 @@ none
 **Returns**
 
 none
+
+**Example**
+
+***
+
+
+
+
+
+### **transfer**
+
+```js
+ function transfer(address tokenContract, address _to, uint256 _value)
+```
+
+This method transfers an amount '_value' of tokens from msg.sender to '_to' address/wallet.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address tokenContract - The address of the ERC20 token contract which implements the transfer method.
+2. uint256 _value - The amount of tokens to transfer.
+
+**Returns**
+
+1. Boolean success - boolean true or false indicating whether the transfer was successful or not.
 
 **Example**
 
