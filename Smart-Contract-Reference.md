@@ -34,6 +34,12 @@
   * [CrowdsaleManager()](#crowdsalemanager)
   * [createCrowdsale()](#createcrowdsale)
 
+* [CurrencyToken.sol](#currencytokensol)
+  * [CurrencyToken()](#currencytoken)
+  * [mintTokens()](#minttokens)
+  * [destroyTokens()](#destroytokens)
+
+
 
 
 
@@ -892,6 +898,73 @@ msg.sender address must be equal to the populous address located on the AccessMa
 **Returns**
 
 1.	address crowdsaleAddr - The crowdsale address derived from deploying a crowdsale.
+
+**Example**
+
+***
+
+
+
+### **CurrencyToken**
+
+```js
+function CurrencyToken (
+        address _accessManager,
+        bytes32 _tokenName,
+        uint8 _decimalUnits,
+        bytes32 _tokenSymbol)
+```
+
+This method is a constructor, called when deploying the CurrencyToken.sol smart contract and sets the `name`, `decimals` and `symbol` member variables. It also set an address for the withAccessManager.sol smart contract.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address _accessManager - The accessManage contract address.
+2. bytes32 _tokenName - The name for this token.
+3. uint8 _decimalUnits - The decimal units/places the token can have.
+4. bytes32 _tokenSymbol - The token's symbol, e.g., GBP.
+
+**Returns**
+
+none
+
+**Example**
+
+***
+
+
+
+### **mintTokens**
+
+```js
+function mintTokens(uint amount)
+```
+
+This method is given `amount` of tokens to mint then it increase balance of the `populous` address which can be found in withAccessManager.sol. It also increase `totalSupply`.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+This method only permit populous to use it.
+
+**Parameters**
+
+1. uint amount - The amount of tokens to create.
+
+**Returns**
+
+none
 
 **Example**
 
