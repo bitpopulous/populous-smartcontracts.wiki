@@ -919,6 +919,10 @@ none
 
 
 
+# **CrowdsaleManager.sol**
+
+
+
 ### **CrowdsaleManager**
 
 ```js
@@ -994,6 +998,12 @@ msg.sender address must be equal to the populous address located on the AccessMa
 
 
 
+
+
+# **CurrencyToken.sol**
+
+
+
 ### **CurrencyToken**
 
 ```js
@@ -1016,7 +1026,7 @@ none
 
 **Parameters**
 
-1. address _accessManager - The accessManage contract address.
+1. address _accessManager - The accessManager contract address.
 2. bytes32 _tokenName - The name for this token.
 3. uint8 _decimalUnits - The decimal units/places the token can have.
 4. bytes32 _tokenSymbol - The token's symbol, e.g., GBP.
@@ -1061,13 +1071,16 @@ none
 
 
 
-### **destroyTokens**
+# **DepositContract.sol**
+
+
+### **DepositContract**
 
 ```js
-function destroyTokens(uint amount)
+function DepositContract(bytes32 _clientId)
 ```
 
-This method destroys a specified `amount` of tokens.
+This method is a constructor, called when deploying the DepositContract.sol smart contract and sets the `clientId` and `manager` variable to msg.sender.
 
 **Accessibility**
 
@@ -1075,25 +1088,18 @@ Public
 
 **Conditions**
 
-This method only permits populous to use it and would only work if token balance of populous is more than the requested destroy amount.
+none
 
 **Parameters**
 
-1. uint amount - The amount of tokens to destroy.
+1. bytes32 _clientId - The client id linked for which a deposit contract is created.
 
 **Returns**
 
-Boolean success - true/false 
+none
 
 **Example**
 
 ***
-
-
-
-
-
-
-
 
 
