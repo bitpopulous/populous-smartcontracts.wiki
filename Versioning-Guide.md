@@ -1,9 +1,11 @@
-### testrpc
+## testrpc
 npm install -g ganache-cli <br/>
 or <br/>
 npm install -g ethereumjs-testrpc 
+<br/>
+<br/>
+## truffle install
 
-### truffle install
 #### Install the latest version of trufflejs
 npm install -g truffle
 
