@@ -969,3 +969,33 @@ none
 **Example**
 
 ***
+
+
+
+### **destroyTokens**
+
+```js
+function destroyTokens(uint amount)
+```
+
+This method destroys a specified `amount` of tokens.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+This method only permit populous to use it and would only work if token balance of populous is more than the requested destroy amount.
+
+**Parameters**
+
+1. uint amount - The amount of tokens to create.
+
+**Returns**
+
+Boolean success - true/false 
+
+**Example**
+
+***
