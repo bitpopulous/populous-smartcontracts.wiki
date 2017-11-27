@@ -253,6 +253,7 @@ none
 **Parameters**
 
 1.	address sender – The address to check.
+
 **Returns**
 
 Boolean – true/false
@@ -910,7 +911,7 @@ none
 **Returns**
 
 1.	uint8 err - 0 or 1 implying absence or presence of error.
-2. uint amount - the total bid amount.
+2. uint amount - The total bid amount.
 
 
 
