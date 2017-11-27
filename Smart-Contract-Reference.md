@@ -842,11 +842,56 @@ none
 
 **Parameters**
 
-1.	address _accessManager links withAccessManager smart contract with an address.
+1.	address _accessManager - links withAccessManager smart contract with an address.
 
 **Returns**
 
 none
+
+**Example**
+
+***
+
+
+
+### **createCrowdsale**
+
+```js
+function createCrowdsale(
+            bytes32 _currencySymbol,
+            bytes32 _borrowerId,
+            bytes32 _invoiceId,
+            string _invoiceNumber,
+            uint _invoiceAmount,
+            uint _fundingGoal,
+            uint _platformTaxPercent,
+            string _signedDocumentIPFSHash)
+```
+
+This method Creates a new crowdsale for an invoice.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+msg.sender address must be equal to the populous address located on the AccessManager.sol smart contract. 
+
+**Parameters**
+
+1.	bytes32 _currencySymbol - The currency symbol.
+2.	bytes32 _borrowerId - The borrower ID.
+3.	bytes32 _invoiceId - The invoice ID.
+4.	string _invoiceNumber - The invoice number.
+5.	uint _invoiceAmount - The invoice amount.
+6.	uint _fundingGoal - The funding goal.
+7.	uint _platformTaxPercent - The tax percentage
+8.	string _signedDocumentIPFSHash - The hash of a document stored in IPFS.
+
+**Returns**
+
+1.	address crowdsaleAddr - The crowdsale address derived from deploying a crowdsale.
 
 **Example**
 
