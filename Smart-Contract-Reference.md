@@ -109,7 +109,9 @@ none
 
 ### **changePopulous**
 
+```js
 function changePopulous(address _populous) 
+```
 
 This method is called when we want to modify the populous contract address.
 
@@ -138,7 +140,9 @@ none
 
 ### **isServer**
 
+```js
 function isServer(address sender) 
+```
 
 This is a constant method called when we want to check if an address is the _server address set by the constructor when deploying the contract.
 
@@ -166,7 +170,10 @@ Boolean – true/false
 
 ### **isGuardian**
 
+```js
 function isGuardian(address sender)
+```
+
 
 This is a constant method called when we want to check if an address is the _guardian address set by the constructor when deploying the contract.
 
@@ -195,7 +202,9 @@ Boolean – true/false
 
 ### **isPopulous**
 
+```js
 function isPopulous(address sender)
+```
 
 This is a constant method called when we want to check if an address is the populous address set by the changePopulous function.
 
@@ -226,6 +235,7 @@ Boolean – true/false
 
 ### **Crowdsale**
 
+```js
 function Crowdsale(
 	            address _accessManager,
 	            bytes32 _currencySymbol,
@@ -236,6 +246,8 @@ function Crowdsale(
 	            uint _fundingGoal,
 	            uint _platformTaxPercent,
 	            string _signedDocumentIPFSHash)
+```
+
 
 This method is called when we want to deploy the crowdsale smart contract for an invoice auction.
 
@@ -271,7 +283,9 @@ none
 
 ### **checkDeadline**
 
+```js
 function checkDeadline()
+```
 
 This method is called when we want to check if a crowdsale has reached its deadline. Default deadline is 24 hours from contract deplyment.
 
@@ -298,7 +312,9 @@ Boolean – true/false
 
 ### **setBidderHasReceivedTokensBack**
 
+```js
 function setBidderHasReceivedTokensBack(uint groupIndex, uint bidderIndex)
+```
 
 This method is called when we want to set the 'hasReceivedTokensBack' for a bidder denoting they have received token refund and is restricted to populous.
 
@@ -325,7 +341,9 @@ none
 
 ### **setPaidAmount**
 
+```js
 function setPaidAmount(uint _paidAmount)
+```
 
 This method is called when we want to set the paidAmount and restricted to populous.
 
@@ -353,7 +371,9 @@ none
 
 ### **createGroup**
 
+```js
 function createGroup(string _name, uint _goal)
+```
 
 This method is called when we want to create a new bidding group for bidders to bid to fund an invoice and assigns the group an index in the collection of groups.
 
@@ -384,7 +404,10 @@ The group goal must be less than or equal to the invoice amount.
 
 
 ### **bid**
+
+```js
 function bid(uint groupIndex, bytes32 bidderId, string name, uint value)
+```
 
 This method is called when a bidder wants to place a bid as part of an investor group in an ongoing crowdsale.
 
@@ -424,7 +447,9 @@ The crowdsale deadline must have not reached.
 
 ### **initialBid**
 
+```js
 function initialBid (string groupName, uint goal, bytes32 bidderId, string name, uint value)
+```
 
 This method is called when a first time bidder wants to place a bid. A new group is created using the private createGroup() function if they do not belong to a group. This ensures investor groups are created only for the purpose of placing bids. This function creates a group if the bidder is not found in an existing group and calls the bid() function.
 
@@ -460,7 +485,9 @@ See bid() function
 
 ### **borrowerChooseWinner**
 
+```js
 function borrowerChooseWinner(uint groupIndex)
+```
 
 This method is called to allow a borrower to choose a bid winner group and checks amount raised from that group is > 0.
 
@@ -490,7 +517,9 @@ none
 
 ### **waitingForPayment**
 
+```js
 function waitingForPayment()
+```
 
 This method calls the _waitingForPayment method.
 
@@ -517,7 +546,9 @@ none
 
 ### **_waitingForPayment**
 
+```js
 function _waitingForPayment()
+```
 
 This method is called to set the status of a crowdsale to a state of '_waitingForPayment'.
 
@@ -546,7 +577,9 @@ none
 
 ### **sentToBeneficiary**
 
+```js
 function sentToBeneficiary()
+```
 
 This method is called to set the 'sentToBeneficiary' boolean variable to true.
 
@@ -574,7 +607,9 @@ none
 
 ### **setSentToLosingGroups**
 
+```js
 function setSentToLosingGroups()
+```
 
 This method is called to set the 'setSentToLosingGroups' boolean variable to true.
 
@@ -601,7 +636,10 @@ none
 
 ### **setSentToWinnerGroup**
 
+
+```js
 function setSentToWinnerGroup()
+```
 
 This method is called to set the 'sentToWinnerGroup' boolean variable to true. Sets the status of the crowdsale to completed. Sets the boolean 'hasReceivedTokensBack' variable of the winning group to true.
 
@@ -628,7 +666,9 @@ none
 
 ### **getStatus**
 
+```js
 function getStatus()
+```
 
 This method is called to get the current crowdsale status.
 
@@ -653,7 +693,9 @@ none
 
 ### **getGroupsCount**
 
+```js
 function getGroupsCount()
+```
 
 This method is called to get the number of groups in the groups array.
 
@@ -680,7 +722,9 @@ none
 
 ### **getGroup**
 
+```js
 function getGroup(uint groupIndex)
+```
 
 This method is called to get the details of a group located by its index/location in the group array. 
 
@@ -710,7 +754,10 @@ none
 
 ### **getGroupBidder**
 
+
+```js
 function getGroupBidder(uint groupIndex, uint bidderIndex)
+```
 
 This method is called to get the details of a bidder located by the bidderIndex in a group. 
 
@@ -743,7 +790,9 @@ none
 
 ### **findBidder**
 
+```js
 function findBidder(bytes32 bidderId)
+```
 
 This method is called to find a bidder in a list of bidders with bidder id.
 
@@ -772,7 +821,9 @@ none
 
 ### **findBidder**
 
+```js
 function findBidder(uint groupIndex, bytes32 bidderId)
+```
 
 This method is called to find a bidder in a list of bidders with bidder id and and group index as method arguments.
 
@@ -802,7 +853,9 @@ none
 
 ### **getAmountForBeneficiary**
 
+```js
 function getAmountForBeneficiary()
+```
 
 This method gets beneficiary's token amount after bidding is closed.
 
