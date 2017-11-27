@@ -426,7 +426,7 @@ The group goal must be less than or equal to the invoice amount.
 2.	uint _goal - The fund raising goal of the created bidding group.
 
 **Returns**
-1.	uint err – 0 or 1 implying absence of presence of an error.
+1.	uint8 err – 0 or 1 implying absence of presence of an error.
 2.	uint groupIndex - The returned group index/location in a collection of other groups.
 
 **Example**
@@ -465,7 +465,7 @@ The crowdsale deadline must have not reached.
 
 **Returns**
 
-1.	uint err – 0 or 1 implying absence of presence of an error.
+1.	uint8 err – 0 or 1 implying absence of presence of an error.
 2.	uint finalValue - The sum of all bidder's bids value form group.
 3.	uint groupGoal – The group goal
 4.	boolean goalReached – true/false for group goal reached or not reached after bid.
@@ -505,7 +505,7 @@ See bid() function
 5.	uint value - The bid value.
 
 **Returns**
-1.	uint err – 0 or 1 implying absence of presence of an error.
+1.	uint8 err – 0 or 1 implying absence of presence of an error.
 2.	uint finalValue - The sum of all bidder's bids value form group.
 3.	uint groupGoal – The group goal
 4.	boolean goalReached – true/false for group goal reached or not reached after bid.
