@@ -49,7 +49,9 @@
 
 ### **AccessManager**
 
-``function AccessManager(address _server, address _guardian)``
+```js
+function AccessManager(address _server, address _guardian)
+```
  
 This method is a constructor, called when deploying the AccessManager.sol smart contract and sets the server and guardian addresses when the contract is deployed.
 
@@ -81,7 +83,9 @@ none
 
 ### **changeServer**
 
-``function changeServer(address _server)``
+```js
+function changeServer(address _server)
+```
  
 This method is called when we want to modify the guardian address that is set by the constructor.
 
