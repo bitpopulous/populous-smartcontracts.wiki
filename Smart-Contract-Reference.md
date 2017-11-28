@@ -41,7 +41,16 @@
   * [destroyTokens()](#destroytokens)
 
 * [DepositContract.sol](#depositcontractsol)
-  
+  * [depositContract()](#depositcontract)
+  * [transfer()](#transfer)
+  * [balanceOf()](#balanceof)
+
+
+
+
+
+
+
 
 
 # **AccessManager.sol**
@@ -1095,7 +1104,7 @@ none
 
 **Parameters**
 
-1. bytes32 _clientId - The client id linked for which a deposit contract is created.
+1. bytes32 _clientId - The client id for which a deposit contract is created.
 
 **Returns**
 
@@ -1137,5 +1146,103 @@ none
 **Example**
 
 ***
+
+
+### **balanceOf**
+
+```js
+ function balanceOf(address tokenContract)
+```
+
+This method returns the token balance of the current contract instance using the ERC20 balanceOf method.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address tokenContract - The address of the token contract which implements the transfer method.
+
+**Returns**
+
+1. uint balance - An unsigned integer representing the returned token balance.
+
+**Example**
+
+***
+
+
+
+
+
+# **DepositCountractsManager.sol**
+
+
+
+### **DepositContractsManager**
+
+```js
+function DepositContractsManager(address _accessManager)
+```
+
+This method is a constructor, called when deploying the DepositContractsManager.sol smart contract.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+The function uses a modifier which checks the _accessManager address.
+
+**Parameters**
+
+1. address _accessManager - The access Manager address.
+
+**Returns**
+
+none
+
+**Example**
+
+***
+
+
+
+
+
+### **create**
+
+```js
+function create(bytes32 clientId)
+```
+
+This method creates a new 'depositAddress' gotten from deploying a deposit contract linked to a client ID
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 _clientId - The client id for which a deposit contract is created.
+
+**Returns**
+
+1. address depositContract - The address of the deployed deposit contract instance.
+
+**Example**
+
+***
+
 
 
