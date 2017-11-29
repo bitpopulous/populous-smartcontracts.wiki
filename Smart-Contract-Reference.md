@@ -78,6 +78,9 @@
   * [safeSub()](#safesub)
   * [safeAdd()](#safeadd)
 
+* [Utils.sol](#utilssol)
+  * [equal()](#equal)
+
 
 
 # **AccessManager.sol**
@@ -1989,6 +1992,43 @@ none
 **Returns**
 
 1. uint - The expected result.
+
+**Example**
+
+***
+
+
+
+# **Utils.sol**
+
+
+### **equal**
+
+```
+function equal(
+  bytes32 a,
+  bytes32 b
+)
+```
+
+Determines whether two strings are equal.
+
+**Accessibility**
+
+Internal
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 a - The first string.
+2. bytes32 b - The second string.
+
+**Returns**
+
+1. bool - A boolean value True/False to indicate the presence or absence of equality.
 
 **Example**
 
