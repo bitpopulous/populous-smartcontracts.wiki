@@ -49,8 +49,10 @@
   * [DepositContractsManager()](#depositcontractsmanager)
   * [create()](#create)
   * [deposit()](#deposit)
-  * [releaseDeposit()](#releaseDeposit)
-
+  * [releaseDeposit()](#releasedeposit)
+  * [getDepositAddress()](#getdepositaddress)
+  * [getActiveDepositList()](#getactivedepositlist)
+  * [getActiveDeposit()](#getactivedeposit)
 
 
 
@@ -1239,7 +1241,7 @@ none
 
 **Parameters**
 
-1. bytes32 _clientId - The client id for which a deposit contract is created.
+1. bytes32 clientId - The client id for which a deposit contract is created.
 
 **Returns**
 
@@ -1275,7 +1277,7 @@ none
 
 **Parameters**
 
-1. bytes32 _clientId - The client id for which a deposit contract is created.
+1. bytes32 clientId - The client id for which a deposit contract is created.
 2. address tokenContract - The current token contract
 3. bytes32 receiveCurrency - The currency symbol.
 4. uint depositAmount - The deposit amount.
@@ -1316,7 +1318,7 @@ none
 
 **Parameters**
 
-1. bytes32 _clientId - The client id for which a deposit contract is created.
+1. bytes32 clientId - The client id for which a deposit contract is created.
 2. address tokenContract - The current token contract
 3. bytes32 receiveCurrency - The currency symbol.
 4. address receiver - The address/wallet of the receiver.
@@ -1332,6 +1334,116 @@ none
 
 ***
 
+
+
+
+### **getDepositAddress**
+
+```js
+function getDepositAddress(bytes32 clientId)
+```
+
+Gets the deposit address linked to a given client ID.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 clientId - The client id for which a deposit contract is created.
+
+**Returns**
+
+1. address - The deposit address.
+
+**Example**
+
+***
+
+
+
+
+### **getActiveDepositList**
+
+```js
+function getActiveDepositList(
+  bytes32 clientId,
+  address tokenContract,
+  bytes32 receiveCurrency
+)
+```
+
+Gets the length of deposits linked to a given client ID, token contract and currency.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 clientId - The client id for which a deposit contract is created.
+2. address tokenContract - The token contract
+3. bytes32 receiveCurrency - The currency symbol
+
+**Returns**
+
+1. uint - The length of a deposit list linked to the client ID, token contract and currency.
+2. uint - The token amount deposited.
+3. uint - The token amount received.
+
+**Example**
+
+***
+
+
+
+
+### **getActiveDeposit**
+
+```js
+function getActiveDeposit(
+  bytes32 clientId,
+  address tokenContract,
+  bytes32 receiveCurrency,
+  uint depositIndex
+)
+```
+
+Gets the details of a deposit.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 clientId - The client id for which a deposit contract is created.
+2. address tokenContract - The token contract.
+3. bytes32 receiveCurrency - The currency symbol.
+4. uint depositIndex - The ID of a particular deposit in a deposit list.
+
+**Returns**
+
+1. uint - Deposited amount.
+2. uint - Received amount.
+3. bool - Boolean value to indicate if deposit is released or not.
+
+**Example**
+
+***
 
 
 
