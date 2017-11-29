@@ -81,6 +81,11 @@
 * [Utils.sol](#utilssol)
   * [equal()](#equal)
 
+* [withAccessManager.sol](#withaccessmanagersol)
+  * [withAccessManager()](#withaccessmanager)
+  * [updateAccessManager()](#updateaccessmanager)
+
+
 
 
 # **AccessManager.sol**
@@ -2029,6 +2034,75 @@ none
 **Returns**
 
 1. bool - A boolean value True/False to indicate the presence or absence of equality.
+
+**Example**
+
+***
+
+
+
+
+# **Utils.sol**
+
+
+### **withAccessManager**
+
+```
+function withAccessManager(
+  address _accessManager
+)
+```
+
+Sets the AccessManager contract address while deploying this contract`.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address _accessManager - The set address of accessManager contract.
+
+**Returns**
+
+none
+
+**Example**
+
+***
+
+
+
+
+### **updateAccessManager**
+
+```
+function updateAccessManager(
+  address _accessManager
+)
+```
+
+Updates the AccessManager contract address if msg.sender is guardian.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+1. Sender's address should be guardian
+
+**Parameters**
+
+1. address _accessManager - The set address of accessManager contract.
+
+**Returns**
+
+none
 
 **Example**
 
