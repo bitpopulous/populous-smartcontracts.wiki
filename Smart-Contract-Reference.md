@@ -57,6 +57,7 @@
 * [ERC23Token.sol](#erc23tokensol)
   * [Contract ContractReceiver](#contract-contractreceiver)
     * [tokenFallback()](#tokenfallback)
+
   * [Contract ERC23Token](#contract-erc23token)
     * [transfer()](#transfer)
     * [transfer() (with no data)](#transferwithnodata)
@@ -67,6 +68,10 @@
     * [approve()](#approve)
     * [balanceOf()](#balanceof)
     * [allowance()](#allowance)
+
+* [PopulousToken.sol](#populoustokensol)
+  * [PopulousToken()](#populoustoken)
+  * [faucet()](#faucet)
 
 
 
@@ -1811,6 +1816,71 @@ none
 **Returns**
 
 1. uint256 - An unsigned integer representing the remaining approved tokens.
+
+**Example**
+
+***
+
+
+
+# **PopulousToken.sol**
+
+
+### **PopulousToken**
+
+```
+function PopulousToken ()
+```
+
+The constructor method called when this contract instance is deployed.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+none
+
+**Returns**
+
+none
+
+**Example**
+
+***
+
+
+
+### **faucet**
+
+```
+function faucet(
+  uint amount
+)
+```
+
+This function is used to mint tokens.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. uint amount - The number of tokens to mint
+
+**Returns**
+
+none
 
 **Example**
 
