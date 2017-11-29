@@ -46,7 +46,7 @@
   * [balanceOf()](#balanceof)
 
 * [DepositContractsManager.sol](#depositcontractsmanagersol)
-  * [DepositContractsManager()](#depositecontractsmanager)
+  * [DepositContractsManager()](#depositcontractsmanager)
 
 
 
@@ -1183,7 +1183,7 @@ none
 
 
 
-# **DepositCountractsManager.sol**
+# **DepositContractsManager.sol**
 
 
 
