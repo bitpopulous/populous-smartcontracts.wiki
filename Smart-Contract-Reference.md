@@ -47,6 +47,8 @@
 
 * [DepositContractsManager.sol](#depositcontractsmanagersol)
   * [DepositContractsManager()](#depositcontractsmanager)
+  * [create()](#create)
+  * [deposit()](#deposit)
 
 
 
@@ -1246,6 +1248,48 @@ none
 **Example**
 
 ***
+
+
+
+### **deposit**
+
+```js
+function deposit(
+  bytes32 clientId,
+  address tokenContract,
+  bytes32 receiveCurrency,
+  uint depositAmount,
+  uint receiveAmount
+)
+```
+
+This function deposits an amount of tokens linked to a client ID.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 _clientId - The client id for which a deposit contract is created.
+2. address tokenContract - The current token contract
+3. bytes32 receiveCurrency The currency symbol.
+4. uint depositAmount - The deposit amount.
+5. uint receiveAmount - The receive amount.
+
+**Returns**
+
+1. bool (true/false) - Boolean value indicating whether or not a deposit transaction has been made with success.
+2. uint updatedCount - The number of updated desposits
+
+**Example**
+
+***
+
 
 
 
