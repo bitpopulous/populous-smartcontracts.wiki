@@ -45,6 +45,9 @@
   * [transfer()](#transfer)
   * [balanceOf()](#balanceof)
 
+* [DepositContractsManager.sol](#depositcontractsmanagersol)
+  * [DepositContractsManager()](#depositecontractsmanager)
+
 
 
 
