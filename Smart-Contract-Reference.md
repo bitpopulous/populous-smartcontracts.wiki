@@ -49,7 +49,7 @@
   * [DepositContractsManager()](#depositcontractsmanager)
   * [create()](#create)
   * [deposit()](#deposit)
-
+  * [releaseDeposit()](#releaseDeposit)
 
 
 
@@ -1277,18 +1277,61 @@ none
 
 1. bytes32 _clientId - The client id for which a deposit contract is created.
 2. address tokenContract - The current token contract
-3. bytes32 receiveCurrency The currency symbol.
+3. bytes32 receiveCurrency - The currency symbol.
 4. uint depositAmount - The deposit amount.
 5. uint receiveAmount - The receive amount.
 
 **Returns**
 
-1. bool (true/false) - Boolean value indicating whether or not a deposit transaction has been made with success.
-2. uint updatedCount - The number of updated desposits
+1. bool - Boolean value indicating whether or not a deposit transaction has been made with success.
+2. uint - The number of updated desposits
 
 **Example**
 
 ***
+
+
+
+### **releaseDeposit**
+
+```js
+function releaseDeposit(
+  bytes32 clientId,
+  address tokenContract,
+  bytes32 receiveCurrency,
+  address receiver,
+  uint depositIndex
+)
+```
+
+Releases a deposit to an address/wallet.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 _clientId - The client id for which a deposit contract is created.
+2. address tokenContract - The current token contract
+3. bytes32 receiveCurrency - The currency symbol.
+4. address receiver - The address/wallet of the receiver.
+5. uint depositIndex - The index/location of a specific deposit in the declared deposit list above.
+
+**Returns**
+
+1. bool - Boolean value indicating whether or not a deposit transaction has been made with success.
+2. uint - The token amount deposited.
+3. uint - The token amount received.
+
+**Example**
+
+***
+
 
 
 
