@@ -54,7 +54,19 @@
   * [getActiveDepositList()](#getactivedepositlist)
   * [getActiveDeposit()](#getactivedeposit)
 
-
+* [ERC23Token.sol](#erc23tokensol)
+  * [Contract ContractReceiver](#contractcontractreceiver)
+    * [tokenFallback()](#tokenfallback)
+  * [Contract ERC23Token](#contracterc23token)
+    * [transfer()](#transfer)
+    * [transfer() (with no data)](#transferwithnodata)
+    * [transferToAddress()](#transfertoaddress)
+    * [transferToContract()](#transfertocontract)
+    * [isContract()](#iscontract)
+    * [transferFrom()](#transferfrom)
+    * [approve()](#approve)
+    * [balanceOf()](#balanceof)
+    * [allowance()](#allowance)
 
 
 
@@ -1445,6 +1457,364 @@ none
 
 ***
 
+
+
+
+# **ERC23Token.sol**
+
+
+
+## **Contract ContractReceiver**
+
+
+### **tokenFallback**
+
+```js
+function tokenFallback(
+  address from,
+  uint amount,
+  bytes data
+)
+```
+
+A function to handle token transfers that is called from token contract when token holder is sending tokens.
+The function works like fallback function for Ether transactions and returns nothing.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address from - Token sender.
+2. uint amount - The amount of incoming tokens.
+3. bytes data - The attached data similar to data in Ether transactions.
+
+**Returns**
+
+nothing
+
+**Example**
+
+***
+
+
+
+
+## **Contract ERC23Token**
+
+
+### **transfer**
+
+```js
+function transfer(
+  address _to,
+  uint _value,
+  bytes _data
+)
+```
+
+Transfers tokens to a specified address from the message sender. This function must transfer tokens and invoke the function tokenFallback (address, uint256, bytes) in _to, if _to is a contract. If the tokenFallback function is not implemented in _to (receiver contract), then the transaction must fail and the transfer of tokens should not occur.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address _to - The address to send the tokens to.
+2. uint _value - The amount of tokens to transfer.
+3. bytes _data - The payload/data that can accompany a transaction.
+
+**Returns**
+
+1. bool - A boolean value True/False to indicate a successful transfer
+
+**Example**
+
+***
+
+
+
+
+### **transfer (with no data)**
+
+```js
+function transfer(
+  address _to,
+  uint _value
+)
+```
+
+Transfers tokens to a specified address from the message sender with no data. This function must transfer tokens and invoke the function tokenFallback (address, uint256, bytes) in _to, if _to is a contract. If the tokenFallback function is not implemented in _to (receiver contract), then the transaction must fail and the transfer of tokens should not occur.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address _to - The address to send the tokens to.
+2. uint _value - The amount of tokens to transfer.
+
+**Returns**
+
+1. bool - A boolean value True/False to indicate a successful transfer
+
+**Example**
+
+***
+
+
+
+
+### **transferToAddress**
+
+```js
+function transferToAddress(
+  address _to,
+  uint _value
+)
+```
+
+The transferToAddress function is called when transaction target is an address.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address _to - The address to send the tokens to.
+2. uint _value - The amount of tokens to transfer.
+
+**Returns**
+
+1. bool - A boolean value True/False to indicate a successful transfer
+
+**Example**
+
+***
+
+
+
+### **transferToContract**
+
+```js
+function transferToContract(
+  address _to,
+  uint _value,
+  bytes _data
+)
+```
+
+The transferToContract function is called when transaction target is a contract.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address _to - The address to send the tokens to.
+2. uint _value - The amount of tokens to transfer.
+3. bytes _data - The payload/data that can accompany a transaction.
+
+**Returns**
+
+1. bool - A boolean value True/False to indicate a successful transfer
+
+**Example**
+
+***
+
+
+
+### **isContract**
+
+```js
+function isContract(
+  address _addr
+)
+```
+
+Assembles the given address bytecode. If bytecode exists then the _addr is a contract.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address _addr - The specified address to check.
+
+**Returns**
+
+1. bool - A boolean value True/False to indicate whether _addr is a conract or not. 
+
+**Example**
+
+***
+
+
+
+### **transferFrom**
+
+```js
+function transferFrom(
+  address _from,
+  address _to,
+  uint256 _value
+)
+```
+
+Transfers tokens to an address on behalf of the owner of the tokens.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address _from - The address to debit.
+2. address _to - The address to credit.
+3. uint256 _value - The amount to send.
+
+**Returns**
+
+1. bool - A boolean value True/False to indicate whether the transaction was successful or not.
+
+**Example**
+
+***
+
+
+
+### **approve**
+
+```js
+function approve(
+  address _spender,
+  uint256 _value
+)
+```
+
+Allows token owner to approve another address owner to spend their tokens on their behalf.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address _spender - The allowed address.
+2. uint256 _value -  The allowed amount.
+
+**Returns**
+
+1. bool - A boolean value True/False to indicate whether the transaction was successful or not.
+
+**Example**
+
+***
+
+
+
+### **balanceOf**
+
+```js
+function balanceOf(
+  address _owner
+)
+```
+
+Checks the balance of an address without changing the state of the blockchain.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address _owner - The address to check.
+
+**Returns**
+
+1. uint256 - An unsigned integer representing the token balance of the address.
+
+**Example**
+
+***
+
+
+
+### **allowance**
+
+```js
+function allowance(
+  address _owner,
+  address _spender
+)
+```
+
+Checks for the balance of the tokens of that which the owner had approved another address owner to spend.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address _owner - The address of the token owner.
+1. address  _spender - The address of the allowed spender.
+
+**Returns**
+
+1. uint256 - An unsigned integer representing the remaining approved tokens.
+
+**Example**
+
+***
 
 
 
