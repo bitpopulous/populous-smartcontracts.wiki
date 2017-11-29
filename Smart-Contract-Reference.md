@@ -73,7 +73,10 @@
   * [PopulousToken()](#populoustoken)
   * [faucet()](#faucet)
 
-
+* [SafeMath.sol](#safemathsol)
+  * [safeMul()](#safemul)
+  * [safeSub()](#safesub)
+  * [safeAdd()](#safeadd)
 
 
 
@@ -1881,6 +1884,111 @@ none
 **Returns**
 
 none
+
+**Example**
+
+***
+
+
+
+# **SafeMath.sol**
+
+
+### **safeMul**
+
+```
+function safeMul(
+  uint a,
+  uint b
+)
+```
+
+Safely multiplies two unsigned/non-negative integers. This function ensures that one of both numbers can be derived from dividing the product by the other.
+
+**Accessibility**
+
+Internal
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. uint a - The first number.
+2. uint b - The second number.
+
+**Returns**
+
+1. uint - The expected result.
+
+**Example**
+
+***
+
+
+
+### **safeSub**
+
+```
+function safeSub(
+  uint a,
+  uint b
+)
+```
+
+Safely subtracts one number from another. This function ensures that the number to subtract is lower.
+
+**Accessibility**
+
+Internal
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. uint a - The first number.
+2. uint b - The second number.
+
+**Returns**
+
+1. uint - The expected result.
+
+**Example**
+
+***
+
+
+
+### **safeAdd**
+
+```
+function safeAdd(
+  uint a,
+  uint b
+)
+```
+
+Safely adds two unsigned/non-negative integers. This function ensures that the sum of both numbers is greater or equal to one of both.
+
+**Accessibility**
+
+Internal
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. uint a - The first number.
+2. uint b - The second number.
+
+**Returns**
+
+1. uint - The expected result.
 
 **Example**
 
