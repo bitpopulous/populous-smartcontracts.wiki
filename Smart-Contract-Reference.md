@@ -55,9 +55,9 @@
   * [getActiveDeposit()](#getactivedeposit)
 
 * [ERC23Token.sol](#erc23tokensol)
-  * [Contract ContractReceiver](#contractcontractreceiver)
+  * [Contract ContractReceiver](#contract-contractreceiver)
     * [tokenFallback()](#tokenfallback)
-  * [Contract ERC23Token](#contracterc23token)
+  * [Contract ERC23Token](#contract-erc23token)
     * [transfer()](#transfer)
     * [transfer() (with no data)](#transferwithnodata)
     * [transferToAddress()](#transfertoaddress)
