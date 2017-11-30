@@ -1870,7 +1870,7 @@ none
 
 ### **Populous**
 
-```
+```js
 function Populous(
   address _accessManager
 )
@@ -1903,7 +1903,7 @@ none
 
 ### **setCM**
 
-```
+```js
 function setCM(
   address _crowdsaleManager
 )
@@ -1936,7 +1936,7 @@ none
 
 ### **setDCM**
 
-```
+```js
 function setDCM(
   address _depositContractsManager
 )
@@ -1969,7 +1969,7 @@ none
 
 ### **createCurrency**
 
-```
+```js
 function createCurrency(
   bytes32 _tokenName,
   uint8 _decimalUnits,
@@ -2005,7 +2005,7 @@ none
 
 ### **tokenFallback**
 
-```
+```js
 function tokenFallback(
   address from,
   uint amount,
@@ -2041,7 +2041,7 @@ none
 
 ### **withdraw**
 
-```
+```js
 function withdraw(
   address clientExternal,
   bytes32 clientId,
@@ -2080,7 +2080,7 @@ none
 
 ### **mintTokens**
 
-```
+```js
 function mintTokens(
   bytes32 currency,
   uint amount
@@ -2115,7 +2115,7 @@ msg.sender should be the same with the address of guardian.
 
 ### **_mintTokens**
 
-```
+```js
 function _mintTokens(
   bytes32 currency,
   uint amount
@@ -2150,7 +2150,7 @@ none
 
 ### **destroyTokens**
 
-```
+```js
 function destroyTokens(
   bytes32 currency,
   uint amount
@@ -2185,7 +2185,7 @@ none
 
 ### **_destroyTokens**
 
-```
+```js
 function _destroyTokens(
   bytes32 currency,
   uint amount
@@ -2219,7 +2219,7 @@ none
 
 ### **transfer**
 
-```
+```js
 function transfer(
   bytes32 currency,
   bytes32 from,
@@ -2257,7 +2257,7 @@ none
 
 ### **_transfer**
 
-```
+```js
 function _transfer(
   bytes32 currency,
   bytes32 from,
@@ -2295,7 +2295,7 @@ none
 
 ### **getLedgerEntry**
 
-```
+```js
 function getLedgerEntry(
   bytes32 currency,
   bytes32 accountId
@@ -2329,7 +2329,7 @@ none
 
 ### **getCurrency**
 
-```
+```js
 function getCurrency(
   bytes32 currency
 )
@@ -2361,7 +2361,7 @@ none
 
 ### **getCurrencySymbol**
 
-```
+```js
 function getCurrencySymbol(
   address currency
 )
@@ -2393,7 +2393,7 @@ none
 
 ### **createCrowdsale**
 
-```
+```js
 function createCrowdsale(
   bytes32 _currencySymbol,
   bytes32 _borrowerId,
@@ -2439,7 +2439,7 @@ none
 
 ### **closeAuction**
 
-```
+```js
 function closeAuction(
   address crowdsaleAddr
 )
@@ -2471,7 +2471,7 @@ msg.sender should be the same with the address of server
 
 ### **bid**
 
-```
+```js
 function bid(
   address crowdsaleAddr,
   uint groupIndex,
@@ -2512,7 +2512,7 @@ msg.sender should be the same with the address of server
 
 ### **initialBid**
 
-```
+```js
 function initialBid(
   address crowdsaleAddr,
   string groupName,
@@ -2554,7 +2554,7 @@ msg.sender should be the same with the address of server
 
 ### **fundBeneficiary**
 
-```
+```js
 function fundBeneficiary(
   address crowdsaleAddr
 )
@@ -2586,7 +2586,7 @@ none
 
 ### **refundLosingGroups**
 
-```
+```js
 function refundLosingGroups(
   address crowdsaleAddr
 )
@@ -2618,7 +2618,7 @@ none
 
 ### **refundLosingGroupBidder**
 
-```
+```js
 function refundLosingGroupBidder(
   address crowdsaleAddr,
   uint groupIndex,
@@ -2654,7 +2654,7 @@ none
 
 ### **invoicePaymentReceived**
 
-```
+```js
 function invoicePaymentReceived(
   address crowdsaleAddr,
   uint paidAmount
@@ -2688,7 +2688,7 @@ none
 
 ### **fundWinnerGroup**
 
-```
+```js
 function fundWinnerGroup(
   address crowdsaleAddr
 )
@@ -2720,7 +2720,7 @@ none
 
 ### **fundWinnerGroupBidder**
 
-```
+```js
 function fundWinnerGroupBidder(
   address crowdsaleAddr,
   uint bidderIndex
@@ -2754,7 +2754,7 @@ none
 
 ### **createDepositContract**
 
-```
+```js
 function createDepositContract(
   bytes32 clientId
 )
@@ -2786,7 +2786,7 @@ none
 
 ### **deposit**
 
-```
+```js
 function deposit(
   bytes32 clientId,
   address tokenContract,
@@ -2826,7 +2826,7 @@ msg.sender should be the same with the address of server.
 
 ### **releaseDeposit**
 
-```
+```js
 function releaseDeposit(
   bytes32 clientId, 
   address tokenContract,
@@ -2873,7 +2873,7 @@ msg.sender should be the same with the address of server.
 
 ### **PopulousToken**
 
-```
+```js
 function PopulousToken ()
 ```
 
@@ -2903,7 +2903,7 @@ none
 
 ### **faucet**
 
-```
+```js
 function faucet(
   uint amount
 )
@@ -2938,7 +2938,7 @@ none
 
 ### **safeMul**
 
-```
+```js
 function safeMul(
   uint a,
   uint b
@@ -2972,7 +2972,7 @@ none
 
 ### **safeSub**
 
-```
+```js
 function safeSub(
   uint a,
   uint b
@@ -3006,7 +3006,7 @@ none
 
 ### **safeAdd**
 
-```
+```js
 function safeAdd(
   uint a,
   uint b
@@ -3043,7 +3043,7 @@ none
 
 ### **equal**
 
-```
+```js
 function equal(
   bytes32 a,
   bytes32 b
@@ -3081,7 +3081,7 @@ none
 
 ### **withAccessManager**
 
-```
+```js
 function withAccessManager(
   address _accessManager
 )
@@ -3114,7 +3114,7 @@ none
 
 ### **updateAccessManager**
 
-```
+```js
 function updateAccessManager(
   address _accessManager
 )
