@@ -86,7 +86,7 @@
   * [getCurrency()](#getcurrency)
   * [getCurrencySymbol()](#getcurrencysymbol)
   * [createCrowdsale()](#createcrowdsale)
-  * [closeAuction()](#closebuction)
+  * [closeCrowdsale()](#closecrowdsale)
   * [bid()](#bid)
   * [initialBid()](#initialbid)
   * [fundBeneficiary()](#fundbeneficiary)
@@ -358,7 +358,7 @@ function Crowdsale(
 ```
 
 
-This method is called when we want to deploy the crowdsale smart contract for an invoice auction.
+This method is called when we want to deploy the crowdsale smart contract for an invoice crowdsale.
 
 **Accessibility**
 
@@ -2406,7 +2406,7 @@ function createCrowdsale(
 )
 ```
 
-Creates a new Crowdsale contract instance for an invoice auction restricted to server.
+Creates a new Crowdsale contract instance for an invoice crowdsale restricted to server.
 
 **Accessibility**
 
@@ -2437,10 +2437,10 @@ none
 
 
 
-### **closeAuction**
+### **closeCrowdsale**
 
 ```js
-function closeAuction(
+function closeCrowdsale(
   address crowdsaleAddr
 )
 ```
@@ -2481,7 +2481,7 @@ function bid(
 )
 ```
 
-Allows a bidder to place a bid in an invoice auction.
+Allows a bidder to place a bid in an invoice crowdsale.
 
 **Accessibility**
 
