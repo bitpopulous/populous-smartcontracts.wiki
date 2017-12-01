@@ -11,6 +11,8 @@
 
 * [CrowdSale.sol](#crowdsalesol)
   * [CrowdSale()](#crowdsale)
+  * [checkNoBids()](#checknobids)
+  * [closeCrowdsale()](#closecrowdsale)
   * [checkDeadline()](#checkdeadline)
   * [setBidderHasReceivedTokensBack()](#setbidderhasreceivedtokensback)
   * [setPaidAmount()](#setpaidamount)
@@ -389,6 +391,66 @@ none
 
 
 
+### **checkNoBids**
+
+```js
+function checkNoBids()
+```
+
+This method is called when we want to check if crowdsale deadline has reached and if there were any bids. If deadline reached change state to closed with reason being deadline reached and no bids.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+none
+
+**Returns**
+
+Boolean – true/false if deadline reached and no bids
+
+**Example**
+
+***
+
+
+
+### **closeCrowdsale**
+
+```js
+function closeCrowdsale()
+```
+
+This method closes an open crowdsale.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+msg.sender should be same with address of Populous
+
+**Parameters**
+
+none
+
+**Returns**
+
+Boolean – true/false indicating if crowdsale is closed.
+
+**Example**
+
+***
+
+
+
 
 ### **checkDeadline**
 
@@ -417,6 +479,8 @@ Boolean – true/false
 **Example**
 
 ***
+
+
 
 
 ### **setBidderHasReceivedTokensBack**
@@ -653,6 +717,9 @@ none
 
 ***
 
+
+
+
 ### **_waitingForPayment**
 
 ```js
@@ -679,15 +746,14 @@ none
 
 **Example**
 
-
-
 ***
 
 
-### **sentToBeneficiary**
+
+### **setSentToBeneficiary**
 
 ```js
-function sentToBeneficiary()
+function setSentToBeneficiary()
 ```
 
 This method is called to set the 'sentToBeneficiary' boolean variable to true.
@@ -695,7 +761,7 @@ This method is called to set the 'sentToBeneficiary' boolean variable to true.
 **Accessibility**
 
 Public
-
+ 
 **Conditions**
 
 The msg.sender address must be = populous address set in AccessManager.sol smart contract.
@@ -795,9 +861,11 @@ none
 **Returns**
 
 1.	uint8 status – The crowdsale status. 
+
 **Example**
 
 ***
+
 
 
 ### **getGroupsCount**
@@ -827,6 +895,40 @@ none
 **Example**
 
 ***
+
+
+
+### **bidderHasTokensBack**
+
+```js
+function bidderHasTokensBack(
+  bytes32 bidderId
+)
+```
+
+This method checks if a bidder in any bidding group has received their tokens back.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+bytes32 bidderId - The bidder ID
+
+**Returns**
+
+1. bool - The boolean true/false indicating token received or not.
+
+**Example**
+
+***
+
+
 
 
 ### **getGroup**
@@ -986,9 +1088,6 @@ none
 
 1.	uint8 err - 0 or 1 implying absence or presence of error.
 2. uint amount - The total bid amount.
-
-
-
 
 **Example**
 
