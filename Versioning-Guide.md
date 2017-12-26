@@ -11,6 +11,5 @@ npm install -g truffle
 
 ### Notice!
 **In case of error in the latest version, try with truffle v4.0.0-beta.2(core: 4.0.0-beta.2)**<br/>
-npm install -g truffle@beta
-
+npm install -g truffle@v4.0.0-beta.2
 
