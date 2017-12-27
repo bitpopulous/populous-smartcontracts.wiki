@@ -1,6 +1,5 @@
-**
-Use a remote `geth` server instead of setting up a local instance. It takes a long time for set up it on local (4-6 hours).**
-[Remote geth instance info for fast start](https://github.com/bitpopulous/populous-smartcontracts/wiki/AWS-geth-instance-creds)
+**Use a remote `geth` server instead of setting up a local instance. It takes a long time for set up it on local (4-6 hours).**
+**[Remote geth instance info for fast start](https://github.com/bitpopulous/populous-smartcontracts/wiki/AWS-geth-instance-creds)**
 ***
 
 ### Setup geth instance from scratch
