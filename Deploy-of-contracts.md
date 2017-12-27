@@ -22,6 +22,6 @@ For default truffle config and ropsten network, networks entry should looks like
  "3": {
       "events": {},
       "links": {},
-      "address": "0xc0cdc8d81dd1ff9c650a00fa93f165ab0a7c9053"
+      "address": "0xc0cdc8d81dd1ff9c650a00fa93f165ab0a7c9053" // address should be another
     }
 ```
