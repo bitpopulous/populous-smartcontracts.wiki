@@ -13,7 +13,7 @@
 
 1. Install Truffle globally with `npm install -g truffle`
 2. Clone the repo and cd to repo dir
-3. Edit `truffle.js` to setup your node's configuration (it's not required for local instance, only if plan to deploy on remote server)
+3. Edit `truffle.js` to setup your node's configuration. It's not required for remote instance, only if plan to use local one
 4. `truffle compile` - this command compile all `.sol` contracts from `contracts` directory to `build/contracts` directory, as output you get `.json` representation for each `.sol` contract. **Notice: on this stage `networks` object is empty and can't be used by eth packages**
 5. `truffle deploy --network ropsten` - will deploy compiled contracts to the system and fill in `networks` object in `json` file with deploy info
 
