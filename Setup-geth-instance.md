@@ -32,3 +32,5 @@ This will start up the node and attach to the console. Note it will ask you for 
 ```
 
 5. Once `eth.syncing` return `false` setup is complete
+
+6. Leave terminal open with launched geth command
