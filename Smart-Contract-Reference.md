@@ -29,6 +29,8 @@
   * [getGroupsCount()](#getgroupscount)
   * [getGroup()](#getgroup)
   * [getGroupBidder()](#getgroupbidder)
+  * [getPaidAmount()](#getpaidamount)
+  * [getWinnerGroupIndex()](#getwinnergroupindex)
   * [findBidder()](#findbidder)
   * [findBidder()](#findbidder)
   * [getAmountForBeneficiary()](#getamountforbeneficiary)
@@ -866,7 +868,62 @@ none
 
 ***
 
+### **getWinnerGroupIndex**
 
+```js
+function getWinnerGroupIndex()
+```
+
+This method is called on a crowdsale smart contract to get its crowdsale winner group index.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+none
+
+**Returns**
+
+1.	uint winnerGroupIndex – The index of the crowdsale winner group. 
+
+**Example**
+
+***
+
+
+### **getPaidAmount**
+
+```js
+function getPaidAmount()
+```
+
+This method is called to get the paid amount for crowdsale invoice.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+none
+
+**Returns**
+
+1.	uint paidAmount – The total invoice paid amount. 
+
+**Example**
+
+***
 
 ### **getGroupsCount**
 
