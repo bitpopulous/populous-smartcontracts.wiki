@@ -2,9 +2,7 @@
 [Remote geth info](https://github.com/bitpopulous/populous-smartcontracts/wiki/AWS-geth-instance-creds)
 ***
 
-“Deploying” the contacts means compile and send them to the Ethereum network. During testing we use the “Ropsten” test network so we’re not trading with real money. There is also a package called TestRPC which allows for local testing. This guide will focus on using Ropsten though as it’s well tested.
-
-To connect to Ropsten you need to run GoEthereum (geth for short) locally. 
+### Setup geth instance from scratch
 
 1. Install geth on your machine click [here](https://github.com/ethereum/go-ethereum/wiki/Building-Ethereum) for the installation docs.
 When running `geth` commands, use the `--testnet` flag when connecting to the Ropsten test blockchain.
