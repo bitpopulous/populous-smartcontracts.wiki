@@ -12,11 +12,9 @@ Use any password, but make sure that you remember it
 
 3. So you have installed geth and created account under `testnet`. 
 Start to sync you local instance with ethereum.
-For this run the command
-```
+For this run the command```
 $ geth --fast --cache=1048 --testnet --unlock 0 --rpc --rpcapi "eth,net,web3,personal" --rpccorsdomain="*" --wsport 8546 --ws --wsapi "eth,net,web3,personal" --wsorigins="*" console
-```
-This command up rpcapi for syncing and websoket connection in parallel
+```This command up rpcapi for syncing and websoket connection in parallel
 This will start up the node and attach to the console. Note it will ask you for the passphrase for your wallet, simply type your password for previously created wallet (notice that type password process not displyed on console) and hit `Enter`.
 
 
