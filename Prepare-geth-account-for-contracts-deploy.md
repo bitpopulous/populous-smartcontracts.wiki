@@ -1,4 +1,4 @@
-**Attintion! This is not required for remote geth instance only for instance that set up from scratch**
+**Attention! This is not required for remote geth instance only for instance that set up from scratch**
 
 ***
 
