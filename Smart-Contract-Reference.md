@@ -34,6 +34,8 @@
   * [findBidder()](#findbidder)
   * [findBidder()](#findbidder)
   * [getAmountForBeneficiary()](#getamountforbeneficiary)
+  * [getDeadlineReached()](#getdeadlinereached)
+  * [getClosedNoBids()](#getclosednobids)
 
 * [CrowdsaleManager.sol](#crowdsalemanagersol)
   * [CrowdsaleManager()](#crowdsalemanager)
@@ -423,6 +425,36 @@ Boolean – true/false if deadline reached and no bids
 
 
 
+### **getClosedNoBids**
+
+```js
+function getClosedNoBids()
+```
+
+This method is called when we want to check the boolean value set after calling `function checkNoBids()`.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+Crowdsale deadline reached with no bids.
+
+**Parameters**
+
+none
+
+**Returns**
+
+Boolean – true/false
+
+**Example**
+
+***
+
+
+
 ### **closeCrowdsale**
 
 ```js
@@ -483,7 +515,33 @@ Boolean – true/false
 ***
 
 
+### **getDeadlineReached**
 
+```js
+function getDeadlineReached()
+```
+
+This method is called when we want to check the boolean value set after calling `function checkDeadline()`.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+Crowdsale deadline reached.
+
+**Parameters**
+
+none
+
+**Returns**
+
+Boolean – true/false
+
+**Example**
+
+***
 
 ### **setBidderHasReceivedTokensBack**
 
