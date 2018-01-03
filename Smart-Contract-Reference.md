@@ -1071,7 +1071,7 @@ none
 2.	uint goal – The groups’ funding goal.
 3.	uint biddersCount – The number of bidders in the group.
 4.	uint amountRaised – The total amount raised by bidders bids in the group.
-5.	Boolean hasReceivedTokensBack - A boolean value to indicate whether the loosing group has received a refund of their tokens.
+5.	Boolean hasReceivedTokensBack - A boolean value to indicate whether the group has received a refund of their tokens.
 
 **Example**
 
