@@ -2377,7 +2377,8 @@ Public
 
 **Conditions**
 
-none
+msg.sender should be the same with the address of guardian.
+
 
 **Parameters**
 
