@@ -2179,8 +2179,6 @@ none
 ***
 
 
-
-
 ### **createCurrency**
 
 ```js
@@ -2205,7 +2203,7 @@ msg.sender should be the same with the address of guardian.
 
 1. bytes32 _tokenName - The name of the currency.
 2. uint8 _decimalUnits - The number of decimals the currency has.
-3. bytes32 _tokenSymbol - The cyrrency symbol, e.g, GBP.
+3. bytes32 _tokenSymbol - The currency symbol, e.g, GBP.
 
 **Returns**
 
