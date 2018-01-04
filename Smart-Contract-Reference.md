@@ -2316,7 +2316,7 @@ msg.sender should be the same with the address of guardian.
 
 **Returns**
 
-1. bool - A boolean value to indicate(True/False) whether the transaction is succeeded or not.
+1. bool - A boolean value to indicate(True/False) whether the transaction is succeessful or not.
 
 **Example**
 
@@ -2351,7 +2351,7 @@ none
 
 **Returns**
 
-1. bool - A boolean value to indicate(True/False) whether the transaction is succeeded or not.
+1. bool - A boolean value to indicate(True/False) whether the transaction is successful or not.
 
 **Example**
 
