@@ -2515,7 +2515,7 @@ function getLedgerEntry(
 )
 ```
 
-Gets a ledger entry.
+Gets a ledger entry. The balance of a particular currency for a specified accountId.
 
 **Accessibility**
 
@@ -2532,7 +2532,7 @@ none
 
 **Returns**
 
-1. uint - The currency amount linked to the ledger entry.
+1. uint - The currency amount linked to the accountId on the internal currency ledger.
 
 **Example**
 
@@ -2548,7 +2548,7 @@ function getCurrency(
 )
 ```
 
-Gets a ledger entry.
+Gets a currency address for a created currency.
 
 **Accessibility**
 
@@ -2596,7 +2596,7 @@ none
 
 **Returns**
 
-1. bytes32 - The currency sybmol, e.g., GBP.
+1. bytes32 - The currency symbol, e.g., GBP.
 
 **Example**
 
@@ -2627,7 +2627,8 @@ Public
 
 **Conditions**
 
-msg.sender should be the same with the address of server
+1. msg.sender should be the same with the address of server
+2. invoice Id and Number should not have been used in a previous crowdsale.
 
 **Parameters**
 
