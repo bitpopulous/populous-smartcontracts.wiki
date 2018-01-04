@@ -2316,7 +2316,7 @@ msg.sender should be the same with the address of guardian.
 
 **Returns**
 
-1. bool - A boolean value to indicate(True/False) whether the transaction is succeessful or not.
+1. bool - A boolean value to indicate(True/False) whether the transaction is successful or not.
 
 **Example**
 
@@ -2387,7 +2387,7 @@ msg.sender should be the same with the address of guardian.
 
 **Returns**
 
-1. bool - A boolean value to indicate(True/False) whether the transaction is succeeded or not.
+1. bool - A boolean value to indicate(True/False) whether the transaction is successful or not.
 
 **Example**
 
@@ -2422,7 +2422,7 @@ none
 
 **Returns**
 
-1. bool - A boolean value to indicate(True/False) whether the transaction is succeeded or not.
+1. bool - A boolean value to indicate(True/False) whether the transaction is successful or not.
 
 **Example**
 
@@ -2675,7 +2675,7 @@ msg.sender should be the same with the address of server
 
 **Returns**
 
-1. bool - A boolean value to indicate(True/False) whether the contract is succeeded or not
+1. bool - A boolean value to indicate(True/False) whether the transaction is successful or not.
 
 **Example**
 
@@ -2703,7 +2703,8 @@ Public
 
 **Conditions**
 
-msg.sender should be the same with the address of server
+1. msg.sender should be the same with the address of server.
+2. Crowdsale must still be in an Open state and dead line not reached or passed.
 
 **Parameters**
 
@@ -2716,7 +2717,7 @@ msg.sender should be the same with the address of server
 
 **Returns**
 
-1. bool - A boolean value to indicate(True/False) whether the contract is succeeded or not.
+1. bool - A boolean value to indicate(True/False) whether the method call succeeded or not.
 
 **Example**
 
@@ -2745,7 +2746,8 @@ Public
 
 **Conditions**
 
-msg.sender should be the same with the address of server
+1. msg.sender should be the same with the address of server.
+2. Crowdsale must still be in an Open state and dead line not reached or passed.
 
 **Parameters**
 
@@ -2758,7 +2760,7 @@ msg.sender should be the same with the address of server
  
 **Returns**
 
-1. bool - A boolean value to indicate(True/False) whether the contract is succeeded or not.
+1. bool - A boolean value to indicate(True/False) whether the method call succeeded or not.
 
 **Example**
 
