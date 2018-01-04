@@ -2276,8 +2276,8 @@ msg.sender should be the same with the address of guardian.
 
 1. address clientExternal - The address to transfer withdrawn amount to.
 2. bytes32 clientId - The client ID.
-3. bytes32 currency - The cyrrency symbol, e.g., GBP.
-4. uint amount - The amount of withdraw.
+3. bytes32 currency - The currency symbol, e.g., GBP.
+4. uint amount - The amount to withdraw.
 
 **Returns**
 
