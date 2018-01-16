@@ -1254,7 +1254,8 @@ function createCrowdsale(
             uint _invoiceAmount,
             uint _fundingGoal,
             uint _platformTaxPercent,
-            string _signedDocumentIPFSHash)
+            string _signedDocumentIPFSHash,
+            uint _extraTime)
 ```
 
 This method Creates a new crowdsale for an invoice.
@@ -1277,6 +1278,7 @@ msg.sender address must be equal to the populous address located on the AccessMa
 6.	uint _fundingGoal - The funding goal.
 7.	uint _platformTaxPercent - The tax percentage
 8.	string _signedDocumentIPFSHash - The hash of a document stored in IPFS.
+9. uint _extraTime - The time to add to the deadline in number of minutes.
 
 **Returns**
 
@@ -2614,7 +2616,8 @@ function createCrowdsale(
   uint _invoiceAmount,
   uint _fundingGoal,
   uint _platformTaxPercent,
-  string _signedDocumentIPFSHash
+  string _signedDocumentIPFSHash,
+  uint _extraTime
 )
 ```
 
@@ -2639,6 +2642,7 @@ Public
 6. uint _fundingGoal - The funding goal of the borrower.
 7. uint _platformTaxPercent - The percentage charged by the platform.
 8. string_signedDocumentIPFSHash - The hash of related invoice documentation saved on IPFS.
+9. uint _extraTime - The time to add to the deadline in number of minutes.
 
 **Returns**
 
