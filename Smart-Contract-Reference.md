@@ -92,7 +92,6 @@
   * [getCurrency()](#getcurrency)
   * [getCurrencySymbol()](#getcurrencysymbol)
   * [createCrowdsale()](#createcrowdsale)
-  * [closeCrowdsale()](#closecrowdsale)
   * [bid()](#bid)
   * [initialBid()](#initialbid)
   * [fundBeneficiary()](#fundbeneficiary)
@@ -2648,39 +2647,6 @@ none
 **Example**
 
 ***
-
-
-
-### **closeCrowdsale**
-
-```js
-function closeCrowdsale(
-  address crowdsaleAddr
-)
-```
-
-Close a crowdsale.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-msg.sender should be the same with the address of server
-
-**Parameters**
-
-1. address crowdsaleAddr - The address of crowdsale to close
-
-**Returns**
-
-1. bool - A boolean value to indicate(True/False) whether the transaction is successful or not.
-
-**Example**
-
-***
-
 
 
 ### **bid**
