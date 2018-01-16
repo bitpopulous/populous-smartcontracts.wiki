@@ -359,7 +359,8 @@ function Crowdsale(
 	            uint _invoiceAmount,
 	            uint _fundingGoal,
 	            uint _platformTaxPercent,
-	            string _signedDocumentIPFSHash)
+	            string _signedDocumentIPFSHash,
+                    uint _extraTime)
 ```
 
 
@@ -383,6 +384,7 @@ The AccessManager.sol smart contract is already deployed.
 7.	uint _fundingGoal - An integer for the funding goal of the borrower.
 8.	uint _platformTaxPercent - An integer for the percentage charged by the platform
 9.	string _signedDocumentIPFSHash - The hash of related invoice documentation saved on IPFS.
+10. uint _extraTime - The time to add to the deadline in number of minutes.
 
 **Returns**
 
