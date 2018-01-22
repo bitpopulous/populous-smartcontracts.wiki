@@ -1268,7 +1268,9 @@ Public
 
 **Conditions**
 
-msg.sender address must be equal to the populous address located on the AccessManager.sol smart contract. 
+1. msg.sender address must be equal to the populous address located on the AccessManager.sol smart contract. 
+2. invoice Id and Number should not have been used in a previous crowdsale.
+
 
 **Parameters**
 
