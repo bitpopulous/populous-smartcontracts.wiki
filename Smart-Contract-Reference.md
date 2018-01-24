@@ -1374,7 +1374,7 @@ none
 ### **transfer**
 
 ```js
- function transfer(address tokenContract, address _to, uint256 _value)
+ function transfer(address populousTokenContract, address _to, uint256 _value)
 ```
 
 This method transfers an amount '_value' of tokens from msg.sender to '_to' address/wallet.
@@ -1389,7 +1389,7 @@ none
 
 **Parameters**
 
-1. address tokenContract - The address of the ERC20 token contract which implements the transfer method.
+1. address populousTokenContract - The address of the ERC20 token contract for PPT which implements the transfer method.
 2. uint256 _value - The amount of tokens to transfer.
 
 **Returns**
@@ -1404,7 +1404,7 @@ none
 ### **balanceOf**
 
 ```js
- function balanceOf(address tokenContract)
+ function balanceOf(address populousTokenContract)
 ```
 
 This method returns the token balance of the current contract instance using the ERC20 balanceOf method.
@@ -1419,7 +1419,7 @@ none
 
 **Parameters**
 
-1. address tokenContract - The address of the token contract which implements the transfer method.
+1. address populousTokenContract - The address of the Populous token contract which implements the transfer method.
 
 **Returns**
 
@@ -1504,7 +1504,7 @@ none
 ```js
 function deposit(
   bytes32 clientId,
-  address tokenContract,
+  address populousTokenContract,
   bytes32 receiveCurrency,
   uint depositAmount,
   uint receiveAmount
@@ -1524,7 +1524,7 @@ none
 **Parameters**
 
 1. bytes32 clientId - The client id for which a deposit contract is created.
-2. address tokenContract - The current token contract
+2. address populousTokenContract - The Populous token contract
 3. bytes32 receiveCurrency - The currency symbol.
 4. uint depositAmount - The deposit amount.
 5. uint receiveAmount - The receive amount.
@@ -1545,7 +1545,7 @@ none
 ```js
 function releaseDeposit(
   bytes32 clientId,
-  address tokenContract,
+  address populousTokenContract,
   bytes32 receiveCurrency,
   address receiver,
   uint depositIndex
@@ -1565,7 +1565,7 @@ none
 **Parameters**
 
 1. bytes32 clientId - The client id for which a deposit contract is created.
-2. address tokenContract - The current token contract
+2. address populousTokenContract - The Populous token contract
 3. bytes32 receiveCurrency - The currency symbol.
 4. address receiver - The address/wallet of the receiver.
 5. uint depositIndex - The index/location of a specific deposit in the declared deposit list above.
@@ -1619,7 +1619,7 @@ none
 ```js
 function getActiveDepositList(
   bytes32 clientId,
-  address tokenContract,
+  address populousTokenContract,
   bytes32 receiveCurrency
 )
 ```
@@ -1637,7 +1637,7 @@ none
 **Parameters**
 
 1. bytes32 clientId - The client id for which a deposit contract is created.
-2. address tokenContract - The token contract
+2. address populousTokenContract - The Populous token contract
 3. bytes32 receiveCurrency - The currency symbol
 
 **Returns**
@@ -1658,7 +1658,7 @@ none
 ```js
 function getActiveDeposit(
   bytes32 clientId,
-  address tokenContract,
+  address populousTokenContract,
   bytes32 receiveCurrency,
   uint depositIndex
 )
@@ -1677,7 +1677,7 @@ none
 **Parameters**
 
 1. bytes32 clientId - The client id for which a deposit contract is created.
-2. address tokenContract - The token contract.
+2. address populousTokenContract - The Populous token contract.
 3. bytes32 receiveCurrency - The currency symbol.
 4. uint depositIndex - The ID of a particular deposit in a deposit list.
 
@@ -2948,7 +2948,7 @@ none
 ```js
 function deposit(
   bytes32 clientId,
-  address tokenContract,
+  address populousTokenContract,
   bytes32 receiveCurrency,
   uint depositAmount,
   uint receiveAmount
@@ -2968,7 +2968,7 @@ msg.sender should be the same with the address of server.
 **Parameters**
 
 1. bytes32 clientId - A client id linked to the deposit contract
-2. address tokenContract - The token contract.
+2. address populousTokenContract - The Populous token contract.
 3. bytes32 receiveCurrency - The currency symbol.
 4. uint depositAmount - The deposit amount.
 5. uint receiveAmount - The receive amount.
@@ -2988,7 +2988,7 @@ msg.sender should be the same with the address of server.
 ```js
 function releaseDeposit(
   bytes32 clientId, 
-  address tokenContract,
+  address populousTokenContract,
   bytes32 releaseCurrency,
   address receiver,
   uint depositIndex
@@ -3008,7 +3008,7 @@ msg.sender should be the same with the address of server.
 **Parameters**
 
 1. bytes32 clientId - A client id linked to the deposit contract
-2. address tokenContract - The token contract.
+2. address populousTokenContract - The Populous token contract.
 3. bytes32 receiveCurrency - The currency symbol.
 4. address receiver - The address/wallet of the receiver.
 5. uint depositIndex - A boolean value indicating whether or not a deposit has been updated with success.
