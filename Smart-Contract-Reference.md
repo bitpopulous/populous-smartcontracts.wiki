@@ -35,7 +35,6 @@
   * [findBidder()](#findbidder)
   * [getAmountForBeneficiary()](#getamountforbeneficiary)
   * [getDeadlineReached()](#getdeadlinereached)
-  * [getClosedNoBids()](#getclosednobids)
 
 * [CrowdsaleManager.sol](#crowdsalemanagersol)
   * [CrowdsaleManager()](#crowdsalemanager)
@@ -419,36 +418,6 @@ none
 **Returns**
 
 Boolean – true/false if deadline reached and no bids
-
-**Example**
-
-***
-
-
-
-### **getClosedNoBids**
-
-```js
-function getClosedNoBids()
-```
-
-This method is called when we want to check the boolean value set after calling `function checkNoBids()`.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-Crowdsale deadline reached with no bids.
-
-**Parameters**
-
-none
-
-**Returns**
-
-Boolean – true/false
 
 **Example**
 
