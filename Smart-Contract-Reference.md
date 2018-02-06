@@ -1502,6 +1502,7 @@ none
 
 ```js
 function deposit(
+  address populousContract,
   bytes32 clientId,
   address populousTokenContract,
   bytes32 receiveCurrency,
@@ -1518,15 +1519,19 @@ Public
 
 **Conditions**
 
-none
+1. msg.sender or `from:` address should be the same with the address of server.
+
+2. PPT balance of deposit contract minus the total already deposited within depositContractsManager for a client shoul dbe equal to depositAmount.
+
 
 **Parameters**
 
-1. bytes32 clientId - The client id for which a deposit contract is created.
-2. address populousTokenContract - The Populous token contract
-3. bytes32 receiveCurrency - The currency symbol.
-4. uint depositAmount - The deposit amount.
-5. uint receiveAmount - The receive amount.
+1. address populousContract - The address of the populous.sol smart contract instance.
+2. bytes32 clientId - The client id for which a deposit contract is created.
+3. address populousTokenContract - The Populous token contract.
+4. bytes32 receiveCurrency - The currency symbol.
+5. uint depositAmount - The deposit amount.
+6. uint receiveAmount - The receive amount.
 
 **Returns**
 
@@ -1543,6 +1548,7 @@ none
 
 ```js
 function releaseDeposit(
+  address populousContract,
   bytes32 clientId,
   address populousTokenContract,
   bytes32 receiveCurrency,
@@ -1559,15 +1565,20 @@ Public
 
 **Conditions**
 
-none
+
+1. msg.sender or `from:` address should be the same with the address of server.
+
+2. The poken balance on the internal ledger for the clientId must be more or equal to the amount of pokens received when they made a deposit.
+
 
 **Parameters**
 
-1. bytes32 clientId - The client id for which a deposit contract is created.
-2. address populousTokenContract - The Populous token contract
-3. bytes32 receiveCurrency - The currency symbol.
-4. address receiver - The address/wallet of the receiver.
-5. uint depositIndex - The index/location of a specific deposit in the declared deposit list above.
+1. address populousContract - The address of the populous.sol smart contract instance.
+2. bytes32 clientId - The client id for which a deposit contract is created.
+3. address populousTokenContract - The Populous token contract
+4. bytes32 receiveCurrency - The currency symbol.
+5. address receiver - The address/wallet of the receiver.
+6. uint depositIndex - The index/location of a specific deposit in the declared deposit list above.
 
 **Returns**
 
@@ -1619,7 +1630,6 @@ none
 function getActiveDepositList(
   bytes32 clientId,
   address populousTokenContract,
-  bytes32 receiveCurrency
 )
 ```
 
@@ -1637,7 +1647,6 @@ none
 
 1. bytes32 clientId - The client id for which a deposit contract is created.
 2. address populousTokenContract - The Populous token contract
-3. bytes32 receiveCurrency - The currency symbol
 
 **Returns**
 
@@ -1671,7 +1680,7 @@ Public
 
 **Conditions**
 
-none
+receiveCurrency must match currency at depositIndex
 
 **Parameters**
 
