@@ -90,18 +90,15 @@
   * [getLedgerEntry()](#getledgerentry)
   * [getCurrency()](#getcurrency)
   * [getCurrencySymbol()](#getcurrencysymbol)
-  * [createCrowdsale()](#createcrowdsale)
   * [bid()](#bid)
   * [initialBid()](#initialbid)
   * [fundBeneficiary()](#fundbeneficiary)
-  * [refundLosingGroups()](#refundlosinggroups)
   * [refundLosingGroupBidder()](#refundlosinggroupbidder)
   * [invoicePaymentReceived()](#invoicepaymentreceived)
   * [fundWinnerGroup()](#fundwinnergroup)
   * [fundWinnerGroupBidder()](#fundwinnergroupbidder)
-  * [createDepositContract()](#createdepositcontract)
-  * [deposit()](#deposit)
-  * [releaseDeposit()](#releasedeposit)
+  * [importExternalPokens()](#importexternalpokens)
+
 
 * [PopulousToken.sol](#populoustokensol)
   * [PopulousToken()](#populoustoken)
@@ -1218,6 +1215,7 @@ none
 
 ```js
 function createCrowdsale(
+            address populousContract,
             bytes32 _currencySymbol,
             bytes32 _borrowerId,
             bytes32 _invoiceId,
@@ -1243,15 +1241,16 @@ Public
 
 **Parameters**
 
-1.	bytes32 _currencySymbol - The currency symbol.
-2.	bytes32 _borrowerId - The borrower ID.
-3.	bytes32 _invoiceId - The invoice ID.
-4.	string _invoiceNumber - The invoice number.
-5.	uint _invoiceAmount - The invoice amount.
-6.	uint _fundingGoal - The funding goal.
-7.	uint _platformTaxPercent - The tax percentage
-8.	string _signedDocumentIPFSHash - The hash of a document stored in IPFS.
-9. uint _extraTime - The time to add to the deadline in number of minutes.
+1. address populousContract - The blockchain address of the populous.sol smart contract called to validate crowdsale currency existence.
+2.	bytes32 _currencySymbol - The currency symbol.
+3.	bytes32 _borrowerId - The borrower ID.
+4.	bytes32 _invoiceId - The invoice ID.
+5.	string _invoiceNumber - The invoice number.
+6.	uint _invoiceAmount - The invoice amount.
+7.	uint _fundingGoal - The funding goal.
+8.	uint _platformTaxPercent - The tax percentage
+9.	string _signedDocumentIPFSHash - The hash of a document stored in IPFS.
+10. uint _extraTime - The time to add to the deadline in number of minutes.
 
 **Returns**
 
@@ -2578,54 +2577,6 @@ none
 
 
 
-### **createCrowdsale**
-
-```js
-function createCrowdsale(
-  bytes32 _currencySymbol,
-  bytes32 _borrowerId,
-  bytes32 _invoiceId,
-  string _invoiceNumber,
-  uint _invoiceAmount,
-  uint _fundingGoal,
-  uint _platformTaxPercent,
-  string _signedDocumentIPFSHash,
-  uint _extraTime
-)
-```
-
-Creates a new Crowdsale contract instance for an invoice crowdsale restricted to server.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-1. msg.sender should be the same with the address of server
-2. invoice Id and Number should not have been used in a previous crowdsale.
-
-**Parameters**
-
-1. bytes32 _currencySymbol - The currency symbol, e.g., GBP.
-2. bytes32 _borrowerId - The unique borrower ID.
-3. bytes32 _invoiceId - The unique invoice ID.
-4. string _invoiceNumber - The unique invoice number.
-5. uint _invoiceAmount - The invoice amount.
-6. uint _fundingGoal - The funding goal of the borrower.
-7. uint _platformTaxPercent - The percentage charged by the platform.
-8. string_signedDocumentIPFSHash - The hash of related invoice documentation saved on IPFS.
-9. uint _extraTime - The time to add to the deadline in number of minutes.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
 ### **bid**
 
 ```js
@@ -2742,39 +2693,6 @@ none
 ***
 
 
-
-### **refundLosingGroups**
-
-```js
-function refundLosingGroups(
-  address crowdsaleAddr
-)
-```
-
-Transfers refund to loosing groups after crowdsale has closed. This function has to be split, because it might exceed the gas limit, if the groups and bidders are too many.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. address crowdsaleAddr - The invoice crowdsale address to fund.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-
 ### **refundLosingGroupBidder**
 
 ```js
@@ -2816,7 +2734,8 @@ none
 ```js
 function invoicePaymentReceived(
   address crowdsaleAddr,
-  uint paidAmount
+  uint paidAmount,
+  uint feeAmount
 )
 ```
 
@@ -2834,6 +2753,7 @@ msg.sender should be the same with the address of server
 
 1. address crowdsaleAddr - The invoice crowdsale address to fund.
 2. uint paidAmount - The amount to be paid.
+3. uint feeAmount - The fee to be deducted.
 
 **Returns**
 
@@ -2910,32 +2830,39 @@ none
 ***
 
 
-
-### **createDepositContract**
+### **importExternalPokens**
 
 ```js
-function createDepositContract(
-  bytes32 clientId
+function importExternalPokens(
+   bytes32 currency, address from, bytes32 accountId
 )
 ```
 
-Creates a new deposit contract linked to a client ID. This function triggers an event when deposit contract is created
+This method is used to import/transfer all pokens of a particular currency from a wallet holder to an internal clientId on the populous platform ledger.
+
 
 **Accessibility**
 
 Public
 
+**Type**
+
+Send
+
 **Conditions**
 
-msg.sender should be the same with the address of server.
+msg.sender or `from:` address should be the same with the address of server.
+
 
 **Parameters**
 
-1. bytes32 clientId - A client id linked to the deposit contract
+1.	bytes32 currency – The currency of the pokens.
+2.	address from – The address of an ethereum wallet.
+3.	bytes32 accountId - The accountId of a populous client.
 
 **Returns**
 
-none
+None
 
 **Example**
 
@@ -2943,83 +2870,7 @@ none
 
 
 
-### **deposit**
 
-```js
-function deposit(
-  bytes32 clientId,
-  address populousTokenContract,
-  bytes32 receiveCurrency,
-  uint depositAmount,
-  uint receiveAmount
-)
-```
-
-Deposits an amount of tokens linked to a client ID. The client receives the receiveAmount in the receiveCurrency and  the amount is sent from populous and linked to clientId on the ledger in the specified currency. When the actor deposits funds into the platform, an equivalent amount of tokens is deposited into his account.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-msg.sender should be the same with the address of server.
-
-**Parameters**
-
-1. bytes32 clientId - A client id linked to the deposit contract
-2. address populousTokenContract - The Populous token contract.
-3. bytes32 receiveCurrency - The currency symbol.
-4. uint depositAmount - The deposit amount.
-5. uint receiveAmount - The receive amount.
-
-**Returns**
-
-1. bool - A boolean value indicating whether or not a deposit transaction has been made with success.
-
-**Example**
-
-***
-
-
-
-### **releaseDeposit**
-
-```js
-function releaseDeposit(
-  bytes32 clientId, 
-  address populousTokenContract,
-  bytes32 releaseCurrency,
-  address receiver,
-  uint depositIndex
-)
-```
-
-Releases a deposit to an address/wallet.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-msg.sender should be the same with the address of server.
-
-**Parameters**
-
-1. bytes32 clientId - A client id linked to the deposit contract
-2. address populousTokenContract - The Populous token contract.
-3. bytes32 receiveCurrency - The currency symbol.
-4. address receiver - The address/wallet of the receiver.
-5. uint depositIndex - A boolean value indicating whether or not a deposit has been updated with success.
-
-**Returns**
-
-1. bool - A boolean value indicating whether or not a deposit transaction has been made with success.
-
-**Example**
-
-***
 
 
 
