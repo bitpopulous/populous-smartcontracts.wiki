@@ -98,6 +98,7 @@
   * [fundWinnerGroup()](#fundwinnergroup)
   * [fundWinnerGroupBidder()](#fundwinnergroupbidder)
   * [importExternalPokens()](#importexternalpokens)
+  * [exchangeCurrency()](#exchangecurrency)
 
 
 * [PopulousToken.sol](#populoustokensol)
@@ -2881,7 +2882,54 @@ None
 
 
 
+### **exchangeCurrency**
 
+```js
+function exchangeCurrency(
+         bytes32 clientId, 
+         bytes32 from_currency, 
+         bytes32 to_currency, 
+         uint from_amount, 
+         uint to_amount, 
+         uint256 fee_amount, 
+         string conversion_rate
+)
+```
+
+This method is used to convert pokens of a particular currency to another currency for a clientId on the populous platform ledger.
+
+
+**Accessibility**
+
+Public
+
+**Type**
+
+Send
+
+**Conditions**
+
+1. msg.sender or `from:` address should be the same with the address of server.
+2. Client must own the amount they want to exchange or more as their poken balance of from_currency.
+3. The from_currency and to_currency currencies must exist.
+
+**Parameters**
+
+1. bytes32 clientId -The client Id.
+2. bytes32 from_currency - The currency to be exchanged.
+3. bytes32 to_currency - The currency to give the client.
+4. uint from_amount - The amount to exchange.
+5. uint to_amount - The amount to give the client.
+6. uint256 fee_amount - The platform fee to charge the client in the to_currency.
+7. string conversion_rate - The conversion rate
+
+**Returns**
+
+None
+
+**Example**
+
+***
 
 
 # **PopulousToken.sol**
