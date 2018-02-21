@@ -21,7 +21,6 @@
   * [balanceOf()](#balanceof)
 
 * [ERC20Token.sol](#erc20tokensol)
-  * [Contract ContractReceiver](#contract-contractreceiver)
     * [transfer()](#transfer)
     * [transferFrom()](#transferfrom)
     * [approve()](#approve)
