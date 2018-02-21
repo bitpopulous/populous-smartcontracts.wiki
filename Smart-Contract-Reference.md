@@ -64,7 +64,6 @@
 # **AccessManager.sol**
 
 
-
 ### **AccessManager**
 
 ```js
@@ -83,9 +82,10 @@ none
 
 **Parameters**
 
-1.	address _server - The address to set as the server
+1. address _server - The address to set as the server
 
-2.	address _guardian - The address to set as the guardian.
+2. address _guardian - The address to set as the guardian.
+
 
 **Returns**
 
@@ -117,7 +117,7 @@ none
 
 **Parameters**
 
-1.	address _server – The new address to set as the server.
+1. address _server – The new address to set as the server.
 
 **Returns**
 
