@@ -733,11 +733,11 @@ none
 
 ```js
 function insertBlock(
-        bytes32 _crowdsaleId, 
-        bytes32 _invoiceId, 
-        bytes _ipfsHash,
-        bytes _awsHash,
-        bytes32 _dataType
+  bytes32 _crowdsaleId, 
+  bytes32 _invoiceId, 
+  bytes _ipfsHash,
+  bytes _awsHash,
+  bytes32 _dataType
 )
 ```
 
@@ -776,10 +776,10 @@ none
 
 ```js
 function insertSource(
-        bytes32 _crowdsaleId, 
-        bytes _dataHash, 
-        bytes32 _dataSource, 
-        bytes32 _dataType
+  bytes32 _crowdsaleId, 
+  bytes _dataHash, 
+  bytes32 _dataSource, 
+  bytes32 _dataType
 )
 ```
 
