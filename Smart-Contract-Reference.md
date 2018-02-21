@@ -282,928 +282,6 @@ Boolean – true/false
 
 
 
-# **Crowdsale.sol**
-
-
-### **Crowdsale**
-
-```js
-function Crowdsale(
-	            address _accessManager,
-	            bytes32 _currencySymbol,
-	            bytes32 _borrowerId,
-	            bytes32 _invoiceId,
-	            string _invoiceNumber,
-	            uint _invoiceAmount,
-	            uint _fundingGoal,
-	            uint _platformTaxPercent,
-	            string _signedDocumentIPFSHash,
-                    uint _extraTime)
-```
-
-
-This method is called when we want to deploy the crowdsale smart contract for an invoice crowdsale.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-The AccessManager.sol smart contract is already deployed.
-
-**Parameters**
-1.	address _accessManager – The address of an access manager contract instance.
-2.	bytes32 _currencySymbol - The currency symbol, e.g., GBP.
-3.	bytes32 _borrowerId - The unique borrower ID.
-4.	bytes32 _invoiceId - The unique invoice ID.
-5.	string _invoiceNumber - The unique invoice number.
-6.	uint _invoiceAmount – An integer for the invoice amount.
-7.	uint _fundingGoal - An integer for the funding goal of the borrower.
-8.	uint _platformTaxPercent - An integer for the percentage charged by the platform
-9.	string _signedDocumentIPFSHash - The hash of related invoice documentation saved on IPFS.
-10. uint _extraTime - The time to add to the deadline in number of minutes.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-
-### **checkNoBids**
-
-```js
-function checkNoBids()
-```
-
-This method is called when we want to check if crowdsale deadline has reached and if there were any bids. If deadline reached change state to closed with reason being deadline reached and no bids.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-none
-
-**Returns**
-
-Boolean – true/false if deadline reached and no bids
-
-**Example**
-
-***
-
-
-
-### **closeCrowdsale**
-
-```js
-function closeCrowdsale()
-```
-
-This method closes an open crowdsale.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-msg.sender should be same with address of Populous
-
-**Parameters**
-
-none
-
-**Returns**
-
-Boolean – true/false indicating if crowdsale is closed.
-
-**Example**
-
-***
-
-
-
-
-### **checkDeadline**
-
-```js
-function checkDeadline()
-```
-
-This method is called when we want to check if a crowdsale has reached its deadline. Default deadline is 24 hours from contract deplyment.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-none
-
-**Returns**
-
-Boolean – true/false
-
-**Example**
-
-***
-
-
-### **getDeadlineReached**
-
-```js
-function getDeadlineReached()
-```
-
-This method is called when we want to check the boolean value set after calling `function checkDeadline()`.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-Crowdsale deadline reached.
-
-**Parameters**
-
-none
-
-**Returns**
-
-Boolean – true/false
-
-**Example**
-
-***
-
-### **setBidderHasReceivedTokensBack**
-
-```js
-function setBidderHasReceivedTokensBack(uint groupIndex, uint bidderIndex)
-```
-
-This method is called when we want to set the 'hasReceivedTokensBack' for a bidder denoting they have received token refund and is restricted to populous.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-The msg.sender address must be = populous address set in AccessManager.sol smart contract.
-
-**Parameters**
-1.	uint groupIndex - The group id in a set of groups.
-2.	uint bidderIndex - The bidder id in a set of bidders within a group.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-### **setPaidAmount**
-
-```js
-function setPaidAmount(uint _paidAmount)
-```
-
-This method is called when we want to set the paidAmount and restricted to populous.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-The msg.sender address must be = populous address set in AccessManager.sol smart contract.
-
-**Parameters**
-
-1.	uint _paidAmount - The amount paid.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-
-### **createGroup**
-
-```js
-function createGroup(string _name, uint _goal)
-```
-
-This method is called when we want to create a new bidding group for bidders to bid to fund an invoice and assigns the group an index in the collection of groups.
-
-**Accessibility**
-
-Private
-
-**Conditions**
-
-The crowdsale deadline must have not reached.
-
-The group goal must be greater than or equal to the funding goal of the crowdsale.
-
-The group goal must be less than or equal to the invoice amount.
-
-**Parameters**
-1.	sring _name - The group name.
-2.	uint _goal - The fund raising goal of the created bidding group.
-
-**Returns**
-1.	uint8 err – 0 or 1 implying absence of presence of an error.
-2.	uint groupIndex - The returned group index/location in a collection of other groups.
-
-**Example**
-
-
-***
-
-
-### **bid**
-
-```js
-function bid(uint groupIndex, bytes32 bidderId, string name, uint value)
-```
-
-This method is called when a bidder wants to place a bid as part of an investor group in an ongoing crowdsale.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-The msg.sender address must be = populous address set in AccessManager.sol smart contract.
-
-The value parameter or bid amount must not be = 0.
-
-The group goal must not be = 0.
-
-The crowdsale deadline must have not reached.
-
-**Parameters**
-1.	uint groupIndex - The index/location of a group in a set of groups.
-2.	bytes32 bidderId – The bidder id
-3.	string name – The bidder name.
-4.	uint value - The bid value.
-
-**Returns**
-
-1.	uint8 err – 0 or 1 implying absence of presence of an error.
-2.	uint finalValue - The sum of all bidder's bids value form group.
-3.	uint groupGoal – The group goal
-4.	Boolean goalReached – true/false for group goal reached or not reached after bid.
-
-**Example**
-
-
-***
-
-
-
-### **initialBid**
-
-```js
-function initialBid (string groupName, uint goal, bytes32 bidderId, string name, uint value)
-```
-
-This method is called when a first time bidder wants to place a bid. A new group is created using the private createGroup() function if they do not belong to a group. This ensures investor groups are created only for the purpose of placing bids. This function creates a group if the bidder is not found in an existing group and calls the bid() function.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-See findBidder() function
-
-See createGroup() function
-
-See bid() function
-
-**Parameters**
-1.	string groupName - The name of the new investor group to be created.
-2.	uint goal - The group funding goal.
-3.	bytes32 bidderId – The bidder id
-4.	string name – The bidder name.
-5.	uint value - The bid value.
-
-**Returns**
-1.	uint8 err – 0 or 1 implying absence of presence of an error.
-2.	uint finalValue - The sum of all bidder's bids value form group.
-3.	uint groupGoal – The group goal
-4.	Boolean goalReached – true/false for group goal reached or not reached after bid.
-
-**Example**
-
-***
-
-
-### **borrowerChooseWinner**
-
-```js
-function borrowerChooseWinner(uint groupIndex)
-```
-
-This method is called to allow a borrower to choose a bid winner group and checks amount raised from that group is > 0.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-The crowdsale deadline must have not reached.
-
-The msg.sender address must be = _server address set in AccessManager.sol smart contract.
-
-**Parameters**
-
-1.	uint _groupIndex - The selected index/location of the group in the groups array.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-
-### **waitingForPayment**
-
-```js
-function waitingForPayment()
-```
-
-This method calls the _waitingForPayment method.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-The msg.sender address must be = _server address set in AccessManager.sol smart contract.
-
-**Parameters**
-
-none
-
-**Returns**
-
-none
-
-**Example**
-
-
-***
-
-
-
-
-### **_waitingForPayment**
-
-```js
-function _waitingForPayment()
-```
-
-This method is called to set the status of a crowdsale to a state of '_waitingForPayment'.
-
-**Accessibility**
-
-Private
-
-**Conditions**
-
-CrowdSale status must be closed.
-
-**Parameters**
-
-none
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-
-### **setSentToBeneficiary**
-
-```js
-function setSentToBeneficiary()
-```
-
-This method is called to set the 'sentToBeneficiary' boolean variable to true.
-
-**Accessibility**
-
-Public
- 
-**Conditions**
-
-The msg.sender address must be = populous address set in AccessManager.sol smart contract.
-There must be at least one bidding group in the crowdsale.
-
-**Parameters**
-
-none
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-### **setSentToLosingGroups**
-
-```js
-function setSentToLosingGroups()
-```
-
-This method is called to set the 'setSentToLosingGroups' boolean variable to true.
-
-**Accessibility**
-
-Private
-
-**Conditions**
-
-none
-
-**Parameters**
-
-none
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-### **setSentToWinnerGroup**
-
-
-```js
-function setSentToWinnerGroup()
-```
-
-This method is called to set the 'sentToWinnerGroup' boolean variable to true. Sets the status of the crowdsale to completed. Sets the boolean 'hasReceivedTokensBack' variable of the winning group to true.
-
-**Accessibility**
-
-Private
-
-**Conditions**
-
-
-none
-
-**Parameters**
-
-none
-
-Returns
-
-none
-**Example**
-
-***
-
-
-### **getStatus**
-
-```js
-function getStatus()
-```
-
-This method is called to get the current crowdsale status.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-none
-
-**Returns**
-
-1.	uint8 status – The crowdsale status. 
-
-**Example**
-
-***
-
-### **getWinnerGroupIndex**
-
-```js
-function getWinnerGroupIndex()
-```
-
-This method is called on a crowdsale smart contract to get its crowdsale winner group index.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-none
-
-**Returns**
-
-1.	uint winnerGroupIndex – The index of the crowdsale winner group. 
-
-**Example**
-
-***
-
-
-### **getPaidAmount**
-
-```js
-function getPaidAmount()
-```
-
-This method is called to get the paid amount for crowdsale invoice.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-none
-
-**Returns**
-
-1.	uint paidAmount – The total invoice paid amount. 
-
-**Example**
-
-***
-
-### **getGroupsCount**
-
-```js
-function getGroupsCount()
-```
-
-This method is called to get the number of groups in the groups array.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-none
-
-**Returns**
-
-1.	uint count – The total number of created groups in the crowdsale. 
-
-**Example**
-
-***
-
-
-
-### **bidderHasTokensBack**
-
-```js
-function bidderHasTokensBack(
-  bytes32 bidderId
-)
-```
-
-This method checks if a bidder in any bidding group has received their tokens back.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-bytes32 bidderId - The bidder ID
-
-**Returns**
-
-1. bool - The boolean true/false indicating token received or not.
-
-**Example**
-
-***
-
-
-
-
-### **getGroup**
-
-```js
-function getGroup(uint groupIndex)
-```
-
-This method is called to get the details of a group located by its index/location in the group array. 
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1.	uint groupIndex – The group index in the groups array.
-
-**Returns**
-1.	string name – The group name
-2.	uint goal – The groups’ funding goal.
-3.	uint biddersCount – The number of bidders in the group.
-4.	uint amountRaised – The total amount raised by bidders bids in the group.
-5.	Boolean hasReceivedTokensBack - A boolean value to indicate whether the group has received a refund of their tokens.
-
-**Example**
-
-
-***
-
-### **getGroupBidder**
-
-
-```js
-function getGroupBidder(uint groupIndex, uint bidderIndex)
-```
-
-This method is called to get the details of a bidder located by the bidderIndex in a group. 
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1.	uint groupIndex – The group index in the groups array.
-2.	uint bidderIndex – The bidder location/index in group bidders array.
-
-**Returns**
-
-1.	bytes32 bidderId – The bidder id.
-2.	string name – The bidder name.
-3.	uint bidAmount – The amount placed in bid by bidder.
-4.	Boolean hasReceivedTokensBack - A boolean value to indicate whether the loosing group has received a refund of their tokens.
-
-**Example**
-
-***
-
-
-
-
-### **findBidder**
-
-```js
-function findBidder(bytes32 bidderId)
-```
-
-This method is called to find a bidder in a list of bidders with bidder id.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1.	bytes32 bidderId – The bidderId
-
-**Returns**
-
-1.	uint8 err - 0 or 1 implying absence or presence of error.
-2.	uint bidderIndex - The location of the bidder in bidders array.
-3.	uint groupIndex - The location of the bidders group in the groups array.
-
-**Example**
-
-***
-
-
-### **findBidder**
-
-```js
-function findBidder(uint groupIndex, bytes32 bidderId)
-```
-
-This method is called to find a bidder in a list of bidders with bidder id and and group index as method arguments.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1.	bytes32 bidderId – The bidderId
-2.	uint groupIndex - The location of a group in the groups array.
-
-**Returns**
-
-1.	uint8 err - 0 or 1 implying absence or presence of error. 
-2.	uint bidderIndex - The location of the bidder in bidders array.
-
-**Example**
-
-***
-
-
-
-### **getAmountForBeneficiary**
-
-```js
-function getAmountForBeneficiary()
-```
-
-This method gets beneficiary's token amount after bidding is closed.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-The crowdsale status = closed
-
-sentToBeneficiary = false
-
-**Parameters**
-
-none
-
-**Returns**
-
-1.	uint8 err - 0 or 1 implying absence or presence of error.
-2. uint amount - The total bid amount.
-
-**Example**
-
-***
-
-
-
-# **CrowdsaleManager.sol**
-
-
-
-### **CrowdsaleManager**
-
-```js
-function CrowdsaleManager(address _accessManager)
-```
-
-This method is a constructor, called when deploying the CrowdsaleManager.sol smart contract. It sets the withAccessManager contract address when this contract is deployed.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1.	address _accessManager - links withAccessManager smart contract with an address.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-
-### **createCrowdsale**
-
-```js
-function createCrowdsale(
-            address populousContract,
-            bytes32 _currencySymbol,
-            bytes32 _borrowerId,
-            bytes32 _invoiceId,
-            string _invoiceNumber,
-            uint _invoiceAmount,
-            uint _fundingGoal,
-            uint _platformTaxPercent,
-            string _signedDocumentIPFSHash,
-            uint _extraTime)
-```
-
-This method Creates a new crowdsale for an invoice.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-1. msg.sender address must be equal to the populous address located on the AccessManager.sol smart contract. 
-2. invoice Id and Number should not have been used in a previous crowdsale.
-
-
-**Parameters**
-
-1. address populousContract - The blockchain address of the populous.sol smart contract called to validate crowdsale currency existence.
-2.	bytes32 _currencySymbol - The currency symbol.
-3.	bytes32 _borrowerId - The borrower ID.
-4.	bytes32 _invoiceId - The invoice ID.
-5.	string _invoiceNumber - The invoice number.
-6.	uint _invoiceAmount - The invoice amount.
-7.	uint _fundingGoal - The funding goal.
-8.	uint _platformTaxPercent - The tax percentage
-9.	string _signedDocumentIPFSHash - The hash of a document stored in IPFS.
-10. uint _extraTime - The time to add to the deadline in number of minutes.
-
-**Returns**
-
-1.	address crowdsaleAddr - The crowdsale address derived from deploying a crowdsale.
-
-**Example**
-
-***
-
-
-
 
 
 # **CurrencyToken.sol**
@@ -1261,7 +339,7 @@ Public
 
 **Conditions**
 
-This method only permit populous to use it.
+This method only permits only the Populous.sol smart contract to use it.
 
 **Parameters**
 
@@ -1270,6 +348,71 @@ This method only permit populous to use it.
 **Returns**
 
 none
+
+**Example**
+
+***
+
+
+
+
+
+### **destroyTokens**
+
+```js
+function destroyTokens(uint amount)
+```
+
+Destroys a specified amount of tokens. The method uses a modifier from withAccessManager contract to only permit the Populous smart contract to use it.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+msg.sender should be the same with the address of the Populous.sol smart contract.
+
+
+**Parameters**
+
+1. uint amount - The amount of tokens to destroy.
+
+**Returns**
+
+1. bool - A boolean value to indicate(True/False) whether the transaction is successful or not.
+
+**Example**
+
+***
+
+
+
+### **destroyTokensFrom**
+
+```js
+function destroyTokensFrom(uint amount, address from)
+```
+
+Destroys a specified amount of tokens owned by a specific user/wallet. The method uses a modifier from withAccessManager contract to only permit the Populous smart contract to use it.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+1. msg.sender should be the same with the address of the Populous.sol smart contract.
+2. The balance of the address from should not be less than the amount of tokens to be destroyed.
+
+**Parameters**
+
+1. uint amount - The amount of tokens to destroy.
+2. address from - The owner of the tokens to be destroyed
+
+**Returns**
+
+1. bool - A boolean value to indicate(True/False) whether the transaction is successful or not.
 
 **Example**
 
@@ -1374,322 +517,8 @@ none
 
 
 
-# **DepositContractsManager.sol**
+# **ERC20Token.sol**
 
-
-
-### **DepositContractsManager**
-
-```js
-function DepositContractsManager(address _accessManager)
-```
-
-This method is a constructor, called when deploying the DepositContractsManager.sol smart contract.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-The function uses a modifier which checks the _accessManager address.
-
-**Parameters**
-
-1. address _accessManager - The access Manager address.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-
-
-
-### **create**
-
-```js
-function create(bytes32 clientId)
-```
-
-This method creates a new 'depositAddress' gotten from deploying a deposit contract linked to a client ID
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. bytes32 clientId - The client id for which a deposit contract is created.
-
-**Returns**
-
-1. address depositContract - The address of the deployed deposit contract instance.
-
-**Example**
-
-***
-
-
-
-### **deposit**
-
-```js
-function deposit(
-  address populousContract,
-  bytes32 clientId,
-  address populousTokenContract,
-  bytes32 receiveCurrency,
-  uint depositAmount,
-  uint receiveAmount
-)
-```
-
-This function deposits an amount of tokens linked to a client ID.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-1. msg.sender or `from:` address should be the same with the address of server.
-
-2. PPT balance of deposit contract minus the total already deposited within depositContractsManager for a client shoul dbe equal to depositAmount.
-
-
-**Parameters**
-
-1. address populousContract - The address of the populous.sol smart contract instance.
-2. bytes32 clientId - The client id for which a deposit contract is created.
-3. address populousTokenContract - The Populous token contract.
-4. bytes32 receiveCurrency - The currency symbol.
-5. uint depositAmount - The deposit amount.
-6. uint receiveAmount - The receive amount.
-
-**Returns**
-
-1. bool - Boolean value indicating whether or not a deposit transaction has been made with success.
-2. uint - The number of updated desposits
-
-**Example**
-
-***
-
-
-
-### **releaseDeposit**
-
-```js
-function releaseDeposit(
-  address populousContract,
-  bytes32 clientId,
-  address populousTokenContract,
-  bytes32 receiveCurrency,
-  address receiver,
-  uint depositIndex
-)
-```
-
-Releases a deposit to an address/wallet.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-
-1. msg.sender or `from:` address should be the same with the address of server.
-
-2. The poken balance on the internal ledger for the clientId must be more or equal to the amount of pokens received when they made a deposit.
-
-
-**Parameters**
-
-1. address populousContract - The address of the populous.sol smart contract instance.
-2. bytes32 clientId - The client id for which a deposit contract is created.
-3. address populousTokenContract - The Populous token contract
-4. bytes32 receiveCurrency - The currency symbol.
-5. address receiver - The address/wallet of the receiver.
-6. uint depositIndex - The index/location of a specific deposit in the declared deposit list above.
-
-**Returns**
-
-1. bool - Boolean value indicating whether or not a deposit transaction has been made with success.
-2. uint - The token amount deposited.
-3. uint - The token amount received.
-
-**Example**
-
-***
-
-
-
-
-### **getDepositAddress**
-
-```js
-function getDepositAddress(bytes32 clientId)
-```
-
-Gets the deposit address linked to a given client ID.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. bytes32 clientId - The client id for which a deposit contract is created.
-
-**Returns**
-
-1. address - The deposit address.
-
-**Example**
-
-***
-
-
-
-
-### **getActiveDepositList**
-
-```js
-function getActiveDepositList(
-  bytes32 clientId,
-  address populousTokenContract,
-)
-```
-
-Gets the length of deposits linked to a given client ID, token contract and currency.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. bytes32 clientId - The client id for which a deposit contract is created.
-2. address populousTokenContract - The Populous token contract
-
-**Returns**
-
-1. uint - The length of a deposit list linked to the client ID, token contract and currency.
-2. uint - The token amount deposited.
-3. uint - The token amount received.
-
-**Example**
-
-***
-
-
-
-
-### **getActiveDeposit**
-
-```js
-function getActiveDeposit(
-  bytes32 clientId,
-  address populousTokenContract,
-  bytes32 receiveCurrency,
-  uint depositIndex
-)
-```
-
-Gets the details of a deposit.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-receiveCurrency must match currency at depositIndex
-
-**Parameters**
-
-1. bytes32 clientId - The client id for which a deposit contract is created.
-2. address populousTokenContract - The Populous token contract.
-3. bytes32 receiveCurrency - The currency symbol.
-4. uint depositIndex - The ID of a particular deposit in a deposit list.
-
-**Returns**
-
-1. uint - Deposited amount.
-2. uint - Received amount.
-3. bool - Boolean value to indicate if deposit is released or not.
-
-**Example**
-
-***
-
-
-
-
-# **ERC23Token.sol**
-
-
-
-## **Contract ContractReceiver**
-
-
-### **tokenFallback**
-
-```js
-function tokenFallback(
-  address from,
-  uint amount,
-  bytes data
-)
-```
-
-A function to handle token transfers that is called from token contract when token holder is sending tokens.
-The function works like fallback function for Ether transactions and returns nothing.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. address from - Token sender.
-2. uint amount - The amount of incoming tokens.
-3. bytes data - The attached data similar to data in Ether transactions.
-
-**Returns**
-
-nothing
-
-**Example**
-
-***
-
-
-
-
-## **Contract ERC23Token**
 
 
 ### **transfer**
@@ -1721,144 +550,6 @@ none
 **Returns**
 
 1. bool - A boolean value True/False to indicate a successful transfer
-
-**Example**
-
-***
-
-
-
-
-### **transfer (with no data)**
-
-```js
-function transfer(
-  address _to,
-  uint _value
-)
-```
-
-Transfers tokens to a specified address from the message sender with no data. This function must transfer tokens and invoke the function tokenFallback (address, uint256, bytes) in _to, if _to is a contract. If the tokenFallback function is not implemented in _to (receiver contract), then the transaction must fail and the transfer of tokens should not occur.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. address _to - The address to send the tokens to.
-2. uint _value - The amount of tokens to transfer.
-
-**Returns**
-
-1. bool - A boolean value True/False to indicate a successful transfer
-
-**Example**
-
-***
-
-
-
-
-### **transferToAddress**
-
-```js
-function transferToAddress(
-  address _to,
-  uint _value
-)
-```
-
-The transferToAddress function is called when transaction target is an address.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. address _to - The address to send the tokens to.
-2. uint _value - The amount of tokens to transfer.
-
-**Returns**
-
-1. bool - A boolean value True/False to indicate a successful transfer
-
-**Example**
-
-***
-
-
-
-### **transferToContract**
-
-```js
-function transferToContract(
-  address _to,
-  uint _value,
-  bytes _data
-)
-```
-
-The transferToContract function is called when transaction target is a contract.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. address _to - The address to send the tokens to.
-2. uint _value - The amount of tokens to transfer.
-3. bytes _data - The payload/data that can accompany a transaction.
-
-**Returns**
-
-1. bool - A boolean value True/False to indicate a successful transfer
-
-**Example**
-
-***
-
-
-
-### **isContract**
-
-```js
-function isContract(
-  address _addr
-)
-```
-
-Assembles the given address bytecode. If bytecode exists then the _addr is a contract.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. address _addr - The specified address to check.
-
-**Returns**
-
-1. bool - A boolean value True/False to indicate whether _addr is a conract or not. 
 
 **Example**
 
@@ -2038,16 +729,19 @@ none
 
 
 
-
-### **setCM**
+### **insertBlock**
 
 ```js
-function setCM(
-  address _crowdsaleManager
+function insertBlock(
+        bytes32 _crowdsaleId, 
+        bytes32 _invoiceId, 
+        bytes _ipfsHash,
+        bytes _awsHash,
+        bytes32 _dataType
 )
 ```
 
-Sets the crowdsale manager address.
+Creates a new document record for a crowdsale.
 
 **Accessibility**
 
@@ -2055,11 +749,15 @@ Public
 
 **Conditions**
 
-msg.sender should be the same with the address of server
+msg.sender should be the same with the address of server.
 
 **Parameters**
 
-1. address _crowdsaleManager - The address of crowdsale manager to set
+1. bytes32 _crowdsaleId - The id of the crowdsale
+2. bytes32 _invoiceId - The invoice id
+3. bytes _ipfsHash - The 46 length hash for a crowdsale documentation stored on ipfs
+4. bytes _awsHash - The aws hash of a crowdsale documentation stored on aws
+5. bytes32 _dataType - The data type of the crowdsale documentation
 
 **Returns**
 
@@ -2072,15 +770,20 @@ none
 
 
 
-### **setDCM**
+
+
+### **insertSource**
 
 ```js
-function setDCM(
-  address _depositContractsManager
+function insertSource(
+        bytes32 _crowdsaleId, 
+        bytes _dataHash, 
+        bytes32 _dataSource, 
+        bytes32 _dataType
 )
 ```
 
-Sets the deposit contracts manager address.
+Creates a new document record for a crowdsale.
 
 **Accessibility**
 
@@ -2088,15 +791,47 @@ Public
 
 **Conditions**
 
-msg.sender should be the same with the address of server
+There should be an existing crowdsale record or block inserted using the insertBlock function.
 
 **Parameters**
 
-1. address _depositContractsManager - The address of deposit contract manager to set
+1. bytes32 _crowdsaleId - The id of the crowdsale
+2. bytes _dataHash - The hash for a crowdsale documentation
+3. bytes _dataSource - The data source
+4. bytes32 _dataType - The data type of the crowdsale documentation
 
 **Returns**
 
 none
+
+**Example**
+
+***
+
+
+### **createAddress**
+
+```js
+function createAddress(bytes32 clientId)
+```
+
+This method creates a new 'depositAddress' gotten from deploying a deposit contract linked to a client ID
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 clientId - The client id for which a deposit contract is created.
+
+**Returns**
+
+1. address depositContract - The address of the deployed deposit contract instance.
 
 **Example**
 
@@ -2139,233 +874,20 @@ none
 
 
 
-### **tokenFallback**
+
+### **withdrawPPT**
 
 ```js
-function tokenFallback(
-  address from,
-  uint amount,
-  bytes data
-)
-```
-
- Deposit function called by our external ERC23 tokens upon transfer to the contract.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. address from - Address of the sender.
-2. uint amount - The amount of deposit.
-3. bytes data - The data transfered.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-
-### **withdraw**
-
-```js
-function withdraw(
-  address clientExternal,
-  bytes32 clientId,
-  bytes32 currency,
+function withdrawPPT(
+  address pptAddress, 
+  bytes32 accountId, 
+  address depositContract, 
+  address to, 
   uint amount
 )
 ```
 
-Allows a token owner to withdraw from their wallet to another address.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-msg.sender should be the same with the address of guardian.
-
-**Parameters**
-
-1. address clientExternal - The address to transfer withdrawn amount to.
-2. bytes32 clientId - The client ID.
-3. bytes32 currency - The currency symbol, e.g., GBP.
-4. uint amount - The amount to withdraw.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-
-
-### **mintTokens**
-
-```js
-function mintTokens(
-  bytes32 currency,
-  uint amount
-)
-```
-
-Mints/Generates a specified amount of tokens. The method calls '_mintTokens' and uses a modifier from withAccessManager contract to only permit populous to use it.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-msg.sender should be the same with the address of guardian.
-
-**Parameters**
-
-1. bytes32 currency - The related currency to mint.
-2. uint amount - The amount of tokens to create.
-
-**Returns**
-
-1. bool - A boolean value to indicate(True/False) whether the transaction is successful or not.
-
-**Example**
-
-***
-
-
-
-
-### **_mintTokens**
-
-```js
-function _mintTokens(
-  bytes32 currency,
-  uint amount
-)
-```
-
-Mints/Generates a specified amount of tokens. The method is called by 'mintTokens' and uses SafeMath to carry out safe additions.
-
-**Accessibility**
-
-Private
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. bytes32 currency - The related currency to mint.
-2. uint amount - The amount of tokens to create.
-
-**Returns**
-
-1. bool - A boolean value to indicate(True/False) whether the transaction is successful or not.
-
-**Example**
-
-***
-
-
-
-
-### **destroyTokens**
-
-```js
-function destroyTokens(
-  bytes32 currency,
-  uint amount
-)
-```
-
- Destroys a specified amount of tokens. The method uses a modifier from withAccessManager contract to only permit token guardian to use it.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-msg.sender should be the same with the address of guardian.
-
-
-**Parameters**
-
-1. bytes32 currency - The related currency to destroy.
-2. uint amount - The amount of tokens to destroy.
-
-**Returns**
-
-1. bool - A boolean value to indicate(True/False) whether the transaction is successful or not.
-
-**Example**
-
-***
-
-
-
-
-### **_destroyTokens**
-
-```js
-function _destroyTokens(
-  bytes32 currency,
-  uint amount
-)
-```
-
- Destroys a specified amount of tokens. The method uses a modifier from withAccessManager contract to only permit token guardian to use it. The method uses SafeMath to carry out safe token deductions/subtraction.
-
-**Accessibility**
-
-Private
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. bytes32 currency - The related currency to destroy.
-2. uint amount - The amount of tokens to destroy.
-
-**Returns**
-
-1. bool - A boolean value to indicate(True/False) whether the transaction is successful or not.
-
-**Example**
-
-***
-
-
-
-### **transfer**
-
-```js
-function transfer(
-  bytes32 currency,
-  bytes32 from,
-  bytes32 to,
-  uint amount
-)
-```
-
-Calls the _transfer method to make a transfer on the internal ledger.
+Allows a token owner to withdraw PPT from their deposit contract to a wallet.
 
 **Accessibility**
 
@@ -2377,10 +899,11 @@ msg.sender should be the same with the address of server.
 
 **Parameters**
 
-1. bytes32 currency - The currency for transfer.
-2. bytes32 from - The client to debit.
-3. bytes32 to - The client to credit
-4. uint amount - The amount to transfer.
+1. address pptAddress - The address of the Populous token contract 
+2. bytes32 accountId - The account Id of the client
+3. address depositContract - The address of the client's deposit contract 
+4. address to - The wallet to send PPT to
+5. uint amount - The amount to withdraw
 
 **Returns**
 
@@ -2392,54 +915,19 @@ none
 
 
 
-### **_transfer**
+
+
+### **importPokens**
 
 ```js
-function _transfer(
-  bytes32 currency,
-  bytes32 from,
-  bytes32 to,
-  uint amount
-)
-```
-
-Transfers an amount of a specific currency from 'from' to 'to' on the ledger.
-
-**Accessibility**
-
-Private
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. bytes32 currency - The currency for transfer.
-2. bytes32 from - The client to debit.
-3. bytes32 to - The client to credit
-4. uint amount - The amount to transfer.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-
-### **getLedgerEntry**
-
-```js
-function getLedgerEntry(
-  bytes32 currency,
+function importPokens(
+  bytes32 currency, 
+  address from, 
   bytes32 accountId
 )
 ```
 
-Gets a ledger entry. The balance of a particular currency for a specified accountId.
+Allows a poken owner to import the pokens. This will destroy the pokens from their wallet using the destroyFrom method.
 
 **Accessibility**
 
@@ -2447,16 +935,61 @@ Public
 
 **Conditions**
 
-none
+1. msg.sender should be the same with the address of server.
+2. The currency must exist.
+3. The balance of the address from should be greater than zero.
 
 **Parameters**
 
-1. bytes32 currency - The currency for transaction.
-2. bytes32 accountId - The entry id.
+1. bytes32 currency - The currency symbol
+2. address from - The address to import and destroy the pokens from.
+3. bytes32 accountId - The client's Id
 
 **Returns**
 
-1. uint - The currency amount linked to the accountId on the internal currency ledger.
+none
+
+**Example**
+
+***
+
+
+
+
+
+
+### **withdrawPoken**
+
+```js
+function withdrawPoken(
+  bytes32 accountId, 
+  address to, 
+  uint amount, 
+  bytes32 currency
+)
+```
+
+Mints and transfers an amount of pokens to the wallet - address to.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+1. msg.sender should be the same with the address of server.
+2. The currency must exist.
+
+**Parameters**
+
+1. bytes32 currency - The currency symbol
+2. address to - The address to transfer the pokens to.
+3. bytes32 accountId - The client's Id
+4. uint amount - The amount of pokens to mint and transfer to address to.
+
+**Returns**
+
+none
 
 **Example**
 
@@ -2527,20 +1060,13 @@ none
 ***
 
 
-
-### **bid**
+### **getDepositAddress**
 
 ```js
-function bid(
-  address crowdsaleAddr,
-  uint groupIndex,
-  bytes32 bidderId,
-  string name,
-  uint value
-)
+function getDepositAddress(bytes32 clientId)
 ```
 
-Allows a bidder to place a bid in an invoice crowdsale.
+Gets the deposit address linked to a given client ID.
 
 **Accessibility**
 
@@ -2548,268 +1074,22 @@ Public
 
 **Conditions**
 
-1. msg.sender should be the same with the address of server.
-2. Crowdsale must still be in an Open state and dead line not reached or passed.
+none
 
 **Parameters**
 
-1. address crowdsaleAddr - The address of the crowdsale contract.
-2. uint groupIndex - The index/location of a group in a set of groups.
-3. bytes32 bidderId - The bidder id/location in a set of bidders.
-4. string name - The bidder name.
-5. uint value - The bid value.
- 
+1. bytes32 clientId - The client id for which a deposit contract is created.
 
 **Returns**
 
-1. bool - A boolean value to indicate(True/False) whether the method call succeeded or not.
+1. address - The deposit address.
 
 **Example**
 
 ***
 
 
-
-### **initialBid**
-
-```js
-function initialBid(
-  address crowdsaleAddr,
-  string groupName,
-  uint goal,
-  bytes32 bidderId,
-  string name,
-  uint value
-)
-```
-
-Allows a first time bidder to create a new group if they do not belong to a group and place an initial bid. This function creates a group and calls the bid() function.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-1. msg.sender should be the same with the address of server.
-2. Crowdsale must still be in an Open state and dead line not reached or passed.
-
-**Parameters**
-
-1. address crowdsaleAddr - The address of the crowdsale contract.
-2. string groupName - The name of the new investor group to be created.
-3. uint goal - The group funding goal.
-4. bytes32 bidderId - The bidder id/location in a set of bidders.
-5. string name - The bidder name.
-6. uint value - The bid value.
- 
-**Returns**
-
-1. bool - A boolean value to indicate(True/False) whether the method call succeeded or not.
-
-**Example**
-
-***
-
-
-
-### **fundBeneficiary**
-
-```js
-function fundBeneficiary(
-  address crowdsaleAddr
-)
-```
-
-Funds an invoice crowdsale address with tokens.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. address crowdsaleAddr - The invoice crowdsale address to fund.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-### **refundLosingGroupBidder**
-
-```js
-function refundLosingGroupBidder(
-  address crowdsaleAddr,
-  uint groupIndex,
-  uint bidderIndex
-)
-```
-
-Transfers refund to a bidder after crowdsale has closed.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. address crowdsaleAddr - The invoice crowdsale address to fund.
-2. uint groupIndex - Group id used to find group among collection of groups.
-3. uint bidderIndex - Bidder id used to find bidder among collection of bidders in a group.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-
-### **invoicePaymentReceived**
-
-```js
-function invoicePaymentReceived(
-  address crowdsaleAddr,
-  uint paidAmount,
-  uint feeAmount
-)
-```
-
-Transfers payment to invoice crowdsale contract waiting for payment.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-msg.sender should be the same with the address of server
-
-**Parameters**
-
-1. address crowdsaleAddr - The invoice crowdsale address to fund.
-2. uint paidAmount - The amount to be paid.
-3. uint feeAmount - The fee to be deducted.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-
-### **fundWinnerGroup**
-
-```js
-function fundWinnerGroup(
-  address crowdsaleAddr
-)
-```
-
-Transfers funds/payment to bidders in winner group based on contributions/total bid.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. address crowdsaleAddr - The invoice crowdsale address to fund.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-
-### **fundWinnerGroupBidder**
-
-```js
-function fundWinnerGroupBidder(
-  address crowdsaleAddr,
-  uint bidderIndex
-)
-```
-
-Transfers funds/payment to a bidder in winner group.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. address crowdsaleAddr - The invoice crowdsale address to fund.
-2. uint bidderIndex - The ID used to find the bidder among collection of bidders in the winner group  with winnerGroupIndex.
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-### **importExternalPokens**
-
-```js
-function importExternalPokens(
-   bytes32 currency, address from, bytes32 accountId
-)
-```
-
-This method is used to import/transfer all pokens of a particular currency from a wallet holder to an internal clientId on the populous platform ledger.
-
-
-**Accessibility**
-
-Public
-
-**Type**
-
-Send
-
-**Conditions**
-
-msg.sender or `from:` address should be the same with the address of server.
-
-
-**Parameters**
-
-1.	bytes32 currency – The currency of the pokens.
-2.	address from – The address of an ethereum wallet.
-3.	bytes32 accountId - The accountId of a populous client.
+e. string conversion_rate - The conversion rate
 
 **Returns**
 
@@ -2823,57 +1103,76 @@ None
 
 
 
-### **exchangeCurrency**
+### **getRecord**
 
 ```js
-function exchangeCurrency(
-         bytes32 clientId, 
-         bytes32 from_currency, 
-         bytes32 to_currency, 
-         uint from_amount, 
-         uint to_amount, 
-         uint256 fee_amount, 
-         string conversion_rate
-)
+function getRecord(bytes32 _crowdsaleId, uint documentIndex)
 ```
 
-This method is used to convert pokens of a particular currency to another currency for a clientId on the populous platform ledger.
+Gets an inserted crowdsale record/block at a particular index. 
 
 
 **Accessibility**
 
 Public
 
-**Type**
-
-Send
-
 **Conditions**
 
-1. msg.sender or `from:` address should be the same with the address of server.
-2. Client must own the amount they want to exchange or more as their poken balance of from_currency.
-3. The from_currency and to_currency currencies must exist.
+none
 
 **Parameters**
 
-1. bytes32 clientId -The client Id.
-2. bytes32 from_currency - The currency to be exchanged.
-3. bytes32 to_currency - The currency to give the client.
-4. uint from_amount - The amount to exchange.
-5. uint to_amount - The amount to give the client.
-6. uint256 fee_amount - The platform fee to charge the client in the to_currency.
-7. string conversion_rate - The conversion rate
+1. bytes32 _crowdsaleId - The crowdsale Id
+2. uint documentIndex - The index of the documentation in a crowdsale block.
+
 
 **Returns**
 
-None
+1. bytes32 invoiceId - The invoice Id for the crowdsale.
+2. bytes32 dataHash - The hash of the crowdsale documentation
+3. bytes32 dataSource - The source of the crowdsale documentation
+4. bytes32 dataType - The data type for the crowdsale documentation
+
 
 **Example**
 
 ***
 
 
-# **PopulousToken.sol**
+
+
+### **getRecordDocumentIndexes**
+
+```js
+function getRecordDocumentIndexes(bytes32 _crowdsaleId)
+```
+
+Gets the total number of inserted crowdsale record/blocks for a particular crowdsale Id. 
+
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 _crowdsaleId - The crowdsale Id
+
+
+**Returns**
+
+1. uint length - The number of crowdsale records for a crowdsale Id.
+
+
+**Example**
+
+***
+
+
 
 
 # **PopulousToken.sol**
@@ -2917,7 +1216,7 @@ function faucet(
 )
 ```
 
-This function is used to mint tokens.
+This function is used to mint Populous tokens and transfer these tokens to the msg.sender or method callers wallet.
 
 **Accessibility**
 
@@ -2929,7 +1228,7 @@ none
 
 **Parameters**
 
-1. uint amount - The number of tokens to mint
+1. uint amount - The amount of tokens to mint
 
 **Returns**
 
