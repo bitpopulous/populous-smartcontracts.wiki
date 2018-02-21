@@ -70,7 +70,7 @@
 function AccessManager(address _server, address _guardian)
 ```
  
-This method is a constructor, called when deploying the AccessManager.sol smart contract and sets the server and guardian addresses when the contract is deployed.
+This method is a constructor, called when deploying the `AccessManager.sol` smart contract and sets the `server` and `guardian` addresses when the contract is deployed.
 
 **Accessibility**
 
@@ -105,7 +105,7 @@ none
 function changeServer(address _server)
 ```
  
-This method is called when we want to modify the server address that is set by the constructor.
+This method is called when we want to modify the `server` address that is set by the constructor.
 
 **Accessibility**
 
@@ -135,7 +135,7 @@ none
 function changeGuardian(address _guardian)
 ```
  
-This method is called when we want to modify the guardian address that is set by the constructor.
+This method is called when we want to modify the `guardian` address that is set by the constructor.
 
 **Accessibility**
 
@@ -195,7 +195,7 @@ none
 function isServer(address sender) 
 ```
 
-This is a constant method called when we want to check if an address is the _server address set by the constructor when deploying the contract.
+This is a constant method called when we want to check if an address is the `_server` address set by the constructor when deploying the contract.
 
 **Accessibility**
 
@@ -226,7 +226,7 @@ function isGuardian(address sender)
 ```
 
 
-This is a constant method called when we want to check if an address is the _guardian address set by the constructor when deploying the contract.
+This is a constant method called when we want to check if an address is the `_guardian` address set by the constructor when deploying the contract.
 
 **Accessibility**
 
@@ -257,7 +257,7 @@ Boolean – true/false
 function isPopulous(address sender)
 ```
 
-This is a constant method called when we want to check if an address is the populous address set by the changePopulous function.
+This is a constant method called when we want to check if an address is the populous address set by the `changePopulous()` function.
 
 **Accessibility**
 
@@ -292,13 +292,14 @@ Boolean – true/false
 
 ```js
 function CurrencyToken (
-        address _accessManager,
-        bytes32 _tokenName,
-        uint8 _decimalUnits,
-        bytes32 _tokenSymbol)
+  address _accessManager,
+  bytes32 _tokenName,
+  uint8 _decimalUnits,
+  bytes32 _tokenSymbol
+)
 ```
 
-This method is a constructor, called when deploying the CurrencyToken.sol smart contract and sets the `name`, `decimals` and `symbol` member variables. It also set an address for the withAccessManager.sol smart contract.
+This method is a constructor, called when deploying the `CurrencyToken.sol` smart contract and sets the `name`, `decimals` and `symbol` member variables. It also set an address for the `withAccessManager.sol` smart contract.
 
 **Accessibility**
 
@@ -331,7 +332,7 @@ none
 function mintTokens(uint amount)
 ```
 
-This method is given `amount` of tokens to mint then it increase balance of the `populous` address which can be found in withAccessManager.sol. It also increase `totalSupply`.
+This method is given `amount` of tokens to mint then it increase balance of the `populous` address which can be found in `withAccessManager.sol`. It also increases `totalSupply` of the token.
 
 **Accessibility**
 
@@ -363,7 +364,7 @@ none
 function destroyTokens(uint amount)
 ```
 
-Destroys a specified amount of tokens. The method uses a modifier from withAccessManager contract to only permit the Populous smart contract to use it.
+Destroys a specified amount of tokens. The method uses a modifier from `withAccessManager.sol` smart contract to only permit the `Populous.sol smart contract to use it.
 
 **Accessibility**
 
@@ -394,7 +395,7 @@ msg.sender should be the same with the address of the Populous.sol smart contrac
 function destroyTokensFrom(uint amount, address from)
 ```
 
-Destroys a specified amount of tokens owned by a specific user/wallet. The method uses a modifier from withAccessManager contract to only permit the Populous smart contract to use it.
+Destroys a specified amount of tokens owned by a specific user/wallet. The method uses a modifier from `withAccessManager.sol` smart contract to only permit the `Populous.sol` smart contract to use it.
 
 **Accessibility**
 
@@ -461,7 +462,7 @@ none
  function transfer(address populousTokenContract, address _to, uint256 _value)
 ```
 
-This method transfers an amount '_value' of tokens from msg.sender to '_to' address/wallet.
+This method transfers an amount or '_value' of Populous tokens from the deposit contract instance to a '_to' address/wallet.
 
 **Accessibility**
 
@@ -491,7 +492,7 @@ none
  function balanceOf(address populousTokenContract)
 ```
 
-This method returns the token balance of the current contract instance using the ERC20 balanceOf method.
+This method returns the Populous token balance of the current deposit contract instance using the ERC20 `balanceOf()` method.
 
 **Accessibility**
 
@@ -503,7 +504,7 @@ none
 
 **Parameters**
 
-1. address populousTokenContract - The address of the Populous token contract which implements the transfer method.
+1. address populousTokenContract - The address of the Populous token contract.
 
 **Returns**
 
@@ -526,12 +527,12 @@ none
 ```js
 function transfer(
   address _to,
-  uint _value,
-  bytes _data
+  uint256 _value
 )
 ```
 
-Transfers tokens to a specified address from the message sender. This function must transfer tokens and invoke the function tokenFallback (address, uint256, bytes) in _to, if _to is a contract. If the tokenFallback function is not implemented in _to (receiver contract), then the transaction must fail and the transfer of tokens should not occur.
+Transfers tokens to a specified address from the message sender. 
+
 
 **Accessibility**
 
@@ -539,13 +540,13 @@ Public
 
 **Conditions**
 
-none
+Balance of the msg.sender must be equal or greater than `_value` the amount to transfer.
+
 
 **Parameters**
 
 1. address _to - The address to send the tokens to.
 2. uint _value - The amount of tokens to transfer.
-3. bytes _data - The payload/data that can accompany a transaction.
 
 **Returns**
 
@@ -602,7 +603,7 @@ function approve(
 )
 ```
 
-Allows token owner to approve another address owner to spend their tokens on their behalf.
+Allows token owner to approve another address `_spender` to spend an amount `_value` of their tokens on their behalf.
 
 **Accessibility**
 
@@ -635,7 +636,7 @@ function balanceOf(
 )
 ```
 
-Checks the balance of an address without changing the state of the blockchain.
+Checks and returns the balance of an address `_owner` without changing the state of the blockchain.
 
 **Accessibility**
 
@@ -668,7 +669,7 @@ function allowance(
 )
 ```
 
-Checks for the balance of the tokens of that which the owner had approved another address owner to spend.
+Checks for the balance of the tokens which a token `_owner` has approved another blockchain wallet owner `_spender` to spend.
 
 **Accessibility**
 
@@ -705,7 +706,7 @@ function Populous(
 )
 ```
 
-Constructor method called when contract instance is.
+Constructor method called when contract is deployed and contract instance is created on the blockchain.
 
 **Accessibility**
 
@@ -749,7 +750,7 @@ Public
 
 **Conditions**
 
-msg.sender should be the same with the address of server.
+msg.sender should be the same with the address of `server`.
 
 **Parameters**
 
@@ -791,7 +792,7 @@ Public
 
 **Conditions**
 
-There should be an existing crowdsale record or block inserted using the insertBlock function.
+There should be an existing crowdsale record or block inserted using the `insertBlock()` function.
 
 **Parameters**
 
@@ -815,7 +816,8 @@ none
 function createAddress(bytes32 clientId)
 ```
 
-This method creates a new 'depositAddress' gotten from deploying a deposit contract linked to a client ID
+This method creates a new `deposit smart contract address` for a client. The address is derived after deploying a deposit contract linked to a client Id.
+
 
 **Accessibility**
 
@@ -856,7 +858,7 @@ Public
 
 **Conditions**
 
-msg.sender should be the same with the address of guardian.
+msg.sender should be the same with the address of `guardian`.
 
 **Parameters**
 
@@ -887,7 +889,7 @@ function withdrawPPT(
 )
 ```
 
-Allows a token owner to withdraw PPT from their deposit contract to a wallet.
+Allows a Populous token owner to withdraw PPT from their deposit contract to a wallet.
 
 **Accessibility**
 
@@ -927,7 +929,7 @@ function importPokens(
 )
 ```
 
-Allows a poken owner to import the pokens. This will destroy the pokens from their wallet using the destroyFrom method.
+Allows a poken owner to import the pokens. This will destroy the pokens from their wallet using the `destroyFrom()` method.
 
 **Accessibility**
 
@@ -969,7 +971,7 @@ function withdrawPoken(
 )
 ```
 
-Mints and transfers an amount of pokens to the wallet - address to.
+Mints and transfers an amount of pokens to the wallet - address `to`.
 
 **Accessibility**
 
@@ -977,7 +979,7 @@ Public
 
 **Conditions**
 
-1. msg.sender should be the same with the address of server.
+1. msg.sender should be the same with the address of `server`.
 2. The currency must exist.
 
 **Parameters**
@@ -1216,7 +1218,7 @@ function faucet(
 )
 ```
 
-This function is used to mint Populous tokens and transfer these tokens to the msg.sender or method callers wallet.
+This function is used to mint Populous tokens and transfer these tokens to the msg.sender or blockchain address of method caller.
 
 **Accessibility**
 
@@ -1394,7 +1396,7 @@ function withAccessManager(
 )
 ```
 
-Sets the AccessManager contract address while deploying this contract`.
+Sets the `AccessManager` contract address while deploying this contract`.
 
 **Accessibility**
 
@@ -1427,7 +1429,7 @@ function updateAccessManager(
 )
 ```
 
-Updates the AccessManager contract address if msg.sender is guardian.
+Updates the AccessManager contract address if msg.sender is `guardian`.
 
 **Accessibility**
 
