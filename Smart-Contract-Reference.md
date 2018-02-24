@@ -172,7 +172,7 @@ Public
 
 **Conditions**
 
-Msg.sender address must be the same as _guardian address. 
+Msg.sender address must be the same as server address in AccessManager.sol. 
 
 **Parameters**
 
