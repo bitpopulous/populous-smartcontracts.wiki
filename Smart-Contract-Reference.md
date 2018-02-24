@@ -3,10 +3,8 @@
 * [AccessManager.sol](#accessmanagersol)
   * [AccessManager()](#accessmanager)
   * [changeServer()](#changeserver)
-  * [changeGuardian()](#changeguardian)
   * [changePopulous()](#changepopulous)
   * [isServer()](#isserver)
-  * [isGuardian()](#isguardian)
   * [isPopulous()](#ispopulous)
 
 * [CurrencyToken.sol](#currencytokensol)
@@ -67,10 +65,10 @@
 ### **AccessManager**
 
 ```js
-function AccessManager(address _server, address _guardian)
+function AccessManager(address _server)
 ```
  
-This method is a constructor, called when deploying the `AccessManager.sol` smart contract and sets the `server` and `guardian` addresses when the contract is deployed.
+This method is a constructor, called when deploying the `AccessManager.sol` smart contract and sets the `server` address when the contract is deployed.
 
 **Accessibility**
 
@@ -83,8 +81,6 @@ none
 **Parameters**
 
 1. address _server - The address to set as the server
-
-2. address _guardian - The address to set as the guardian.
 
 
 **Returns**
@@ -129,34 +125,6 @@ none
 ***
 
 
-### **changeGuardian**
-
-```js
-function changeGuardian(address _guardian)
-```
- 
-This method is called when we want to modify the `guardian` address that is set by the constructor.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1.	address _guardian – The new address to set as the guardian.
-
-**Returns**
-
-none
-
-**Example**
-
-
-***
 
 ### **changePopulous**
 
@@ -196,37 +164,6 @@ function isServer(address sender)
 ```
 
 This is a constant method called when we want to check if an address is the `_server` address set by the constructor when deploying the contract.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1.	address sender – The address to check.
-
-**Returns**
-
-Boolean – true/false
-
-**Example**
-
-
-***
-
-
-### **isGuardian**
-
-```js
-function isGuardian(address sender)
-```
-
-
-This is a constant method called when we want to check if an address is the `_guardian` address set by the constructor when deploying the contract.
 
 **Accessibility**
 
