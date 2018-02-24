@@ -795,7 +795,7 @@ Public
 
 **Conditions**
 
-msg.sender should be the same with the address of `guardian`.
+msg.sender should be the same with the address of `server`.
 
 **Parameters**
 
@@ -1366,7 +1366,7 @@ function updateAccessManager(
 )
 ```
 
-Updates the AccessManager contract address if msg.sender is `guardian`.
+Updates the AccessManager contract address if msg.sender is `server`.
 
 **Accessibility**
 
@@ -1374,7 +1374,7 @@ Public
 
 **Conditions**
 
-1. Sender's address should be guardian
+1. msg.sender address should be server address
 
 **Parameters**
 
