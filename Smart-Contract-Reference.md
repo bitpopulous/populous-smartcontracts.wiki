@@ -682,7 +682,7 @@ none
 **Parameters**
 
 1. address _owner - The address of the token owner.
-1. address  _spender - The address of the allowed spender.
+2. address  _spender - The address of the allowed spender.
 
 **Returns**
 
