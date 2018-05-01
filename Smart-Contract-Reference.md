@@ -34,6 +34,10 @@
   * [withdrawPPT()](#withdrawppt)
   * [importPokens()](#importpokens)
   * [withdrawPoken()](#withdrawpoken)
+  * [setBlockchainActionData()](#setblockchainactiondata)
+  * [getBlockInvoiceId()](#getblockinvoiceId)
+  * [getBlockchainActionIdData()](#getblockchainactionIddata)
+  * [getActionStatus()](#getactionstatus)
   * [getCurrency()](#getcurrency)
   * [getCurrencySymbol()](#getcurrencysymbol)
   * [getDepositAddress()](#getdepositaddress)
@@ -671,6 +675,7 @@ none
 
 ```js
 function insertBlock(
+  bytes32 _blockchainActionId,
   bytes32 _crowdsaleId, 
   bytes32 _invoiceId, 
   bytes _ipfsHash,
@@ -691,11 +696,12 @@ msg.sender should be the same with the address of `server`.
 
 **Parameters**
 
-1. bytes32 _crowdsaleId - The id of the crowdsale
-2. bytes32 _invoiceId - The invoice id
-3. bytes _ipfsHash - The 46 length hash for a crowdsale documentation stored on ipfs
-4. bytes _awsHash - The aws hash of a crowdsale documentation stored on aws
-5. bytes32 _dataType - The data type of the crowdsale documentation
+1. bytes32 _blockchainActionId - The blockchain action Id
+2. bytes32 _crowdsaleId - The id of the crowdsale
+3. bytes32 _invoiceId - The invoice id
+4. bytes _ipfsHash - The 46 length hash for a crowdsale documentation stored on ipfs
+5. bytes _awsHash - The aws hash of a crowdsale documentation stored on aws
+6. bytes32 _dataType - The data type of the crowdsale documentation
 
 **Returns**
 
@@ -750,7 +756,7 @@ none
 ### **createAddress**
 
 ```js
-function createAddress(bytes32 clientId)
+function createAddress(bytes32 _blockchainActionId, bytes32 clientId)
 ```
 
 This method creates a new `deposit smart contract address` for a client. The address is derived after deploying a deposit contract linked to a client Id.
@@ -766,7 +772,8 @@ none
 
 **Parameters**
 
-1. bytes32 clientId - The client id for which a deposit contract is created.
+1. bytes32 _blockchainActionId - The blockchain action Id
+2. bytes32 clientId - The client id for which a deposit contract is created.
 
 **Returns**
 
@@ -781,6 +788,7 @@ none
 
 ```js
 function createCurrency(
+  bytes32 _blockchainActionId,
   bytes32 _tokenName,
   uint8 _decimalUnits,
   bytes32 _tokenSymbol
@@ -799,9 +807,10 @@ msg.sender should be the same with the address of `server`.
 
 **Parameters**
 
-1. bytes32 _tokenName - The name of the currency.
-2. uint8 _decimalUnits - The number of decimals the currency has.
-3. bytes32 _tokenSymbol - The currency symbol, e.g, GBP.
+1. bytes32 _blockchainActionId - The blockchain action Id
+2. bytes32 _tokenName - The name of the currency.
+3. uint8 _decimalUnits - The number of decimals the currency has.
+4. bytes32 _tokenSymbol - The currency symbol, e.g, GBP.
 
 **Returns**
 
@@ -818,6 +827,7 @@ none
 
 ```js
 function withdrawPPT(
+  bytes32 _blockchainActionId,
   address pptAddress, 
   bytes32 accountId, 
   address depositContract, 
@@ -838,11 +848,12 @@ msg.sender should be the same with the address of server.
 
 **Parameters**
 
-1. address pptAddress - The address of the Populous token contract 
-2. bytes32 accountId - The account Id of the client
-3. address depositContract - The address of the client's deposit contract 
-4. address to - The wallet to send PPT to
-5. uint amount - The amount to withdraw
+1. bytes32 _blockchainActionId - The blockchain action Id
+2. address pptAddress - The address of the Populous token contract 
+3. bytes32 accountId - The account Id of the client
+4. address depositContract - The address of the client's deposit contract 
+5. address to - The wallet to send PPT to
+6. uint amount - The amount to withdraw
 
 **Returns**
 
@@ -860,6 +871,7 @@ none
 
 ```js
 function importPokens(
+  bytes32 _blockchainActionId,
   bytes32 currency, 
   address from, 
   bytes32 accountId
@@ -880,9 +892,10 @@ Public
 
 **Parameters**
 
-1. bytes32 currency - The currency symbol
-2. address from - The address to import and destroy the pokens from.
-3. bytes32 accountId - The client's Id
+1. bytes32 _blockchainActionId - The blockchain action Id
+2. bytes32 currency - The currency symbol
+3. address from - The address to import and destroy the pokens from.
+4. bytes32 accountId - The client's Id
 
 **Returns**
 
@@ -901,6 +914,7 @@ none
 
 ```js
 function withdrawPoken(
+  bytes32 _blockchainActionId,
   bytes32 accountId, 
   address to, 
   uint amount, 
@@ -921,14 +935,160 @@ Public
 
 **Parameters**
 
-1. bytes32 currency - The currency symbol
-2. address to - The address to transfer the pokens to.
-3. bytes32 accountId - The client's Id
-4. uint amount - The amount of pokens to mint and transfer to address to.
+1. bytes32 _blockchainActionId - The blockchain action Id
+2. bytes32 currency - The currency symbol
+3. address to - The address to transfer the pokens to.
+4. bytes32 accountId - The client's Id
+5. uint amount - The amount of pokens to mint and transfer to address to.
 
 **Returns**
 
 none
+
+**Example**
+
+***
+
+
+
+### **setBlockchainActionData**
+
+```js
+function setBlockchainActionData(
+  bytes32 _blockchainActionId, 
+  bytes32 currency, 
+  uint amount, 
+  bytes32 accountId, 
+  address to
+) 
+
+```
+
+Attaches a set of blockchain action data to a blockchain action id.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 _blockchainActionId - The blockchain action Id
+2. bytes32 currency - The token symbol
+3. uint amount - The token amount
+4. bytes32 accountId - The client/account Id
+5. address to - A wallet or contract address on the Ethereum blockchain network
+
+
+**Returns**
+
+none
+
+**Example**
+
+***
+
+
+
+
+### **getBlockInvoiceId**
+
+```js
+function getBlockInvoiceId(bytes32 _blockchainActionId) 
+
+```
+
+Returns a crowdsale invoice id attached to a blockchain action id.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 _blockchainActionId - The blockchain action Id
+
+**Returns**
+
+1. bytes32 invoiceId - The invoice id
+
+
+**Example**
+
+***
+
+
+
+
+
+### **getBlockchainActionIdData**
+
+```js
+function getBlockchainActionIdData(bytes32 _blockchainActionId) 
+
+```
+
+Returns the data attached to a blockchain action id.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 _blockchainActionId - The blockchain action Id
+
+**Returns**
+
+1. bytes32 currency - The currency symbol for a token
+2. uint amount - The token amount
+3. bytes32 accountId - The client's Id
+4. address to - A wallet or contract address on the Ethereum blockchain network
+
+
+**Example**
+
+***
+
+
+
+
+
+### **getActionStatus**
+
+```js
+function getActionStatus(bytes32 _blockchainActionId) 
+
+```
+
+Returns the boolean action status of a blockchain action id, indicating whether it has been used or not.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 _blockchainActionId - The blockchain action id
+
+**Returns**
+
+1. bool - The action status
 
 **Example**
 
