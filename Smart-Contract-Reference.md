@@ -705,8 +705,8 @@ none
 **Parameters**
 
 1. address _dataManager - The address of the DataManager.sol smart contract.
-2. bytes32 _blockchainActionId - The blockchain action Id
-3. bytes32 clientId - The client id for which a deposit contract is created.
+2. bytes32 _blockchainActionId - The blockchain action Id.
+3. bytes32 clientId - The client id for which a deposit contract is created. 
 
 **Returns**
 
@@ -743,8 +743,8 @@ Public
 **Parameters**
 
 1. address _dataManager - The address of the DataManager.sol smart contract.
-2. bytes32 _blockchainActionId - The blockchain action Id
-3. bytes32 _tokenName - The name of the currency.
+2. bytes32 _blockchainActionId - The blockchain action Id.
+3. bytes32 _tokenName - The name of the currency. 
 4. uint8 _decimalUnits - The number of decimals the currency has.
 5. bytes32 _tokenSymbol - The currency symbol, e.g, GBP.
 
@@ -786,12 +786,12 @@ Public
 **Parameters**
 
 1. address _dataManager - The address of the DataManager.sol smart contract.
-2. bytes32 _blockchainActionId - The blockchain action Id
-3. bytes32 _providerUserId - The user id of the provider
-4. bytes32 _invoiceCompanyNumber - The providers company number
-5. bytes32 _invoiceCompanyName - The providers company name
-6. bytes2 _invoiceCountryCode - The providers country code
-7. bytes32 _invoiceNumber - The invoice identification number
+2. bytes32 _blockchainActionId - The blockchain action Id.
+3. bytes32 _providerUserId - The user id of the provider.
+4. bytes32 _invoiceCompanyNumber - The providers company number.
+5. bytes32 _invoiceCompanyName - The providers company name.
+6. bytes2 _invoiceCountryCode - The providers country code.
+7. bytes32 _invoiceNumber - The invoice identification number.
 
 
 **Returns**
@@ -831,11 +831,11 @@ Public
 **Parameters**
 
 1. address _dataManager - The address of the DataManager.sol smart contract.
-2. bytes32 _blockchainActionId - The blockchain action Id
-3. bytes32 _userId - The user id of the provider
-4. bytes32 _companyNumber - The providers company number
-5. bytes32 _companyName - The providers company name
-6. bytes2 _countryCode - The providers country code
+2. bytes32 _blockchainActionId - The blockchain action Id.
+3. bytes32 _userId - The user id of the provider.
+4. bytes32 _companyNumber - The providers company number.
+5. bytes32 _companyName - The providers company name.
+6. bytes2 _countryCode - The providers country code.
 
 **Returns**
 
@@ -874,7 +874,7 @@ Public
 **Parameters**
 
 1. address _dataManager - The address of the DataManager.sol smart contract.
-2. bytes32 _blockchainActionId - The blockchain action Id
+2. bytes32 _blockchainActionId - The blockchain action Id.
 3. bytes32 _currencyAddress - The address of the currency token smart contract.
 4. bytes32 _tokenSymbol - The currency symbol, e.g, GBP.
 
@@ -913,7 +913,7 @@ Public
 **Parameters**
 
 1. address _dataManager - The address of the DataManager.sol smart contract.
-2. bytes32 _blockchainActionId - The blockchain action Id
+2. bytes32 _blockchainActionId - The blockchain action Id.
 3. bytes32 _clientId - The client Id to upgrade.
 4. bytes32 _depositContract - The address of the client's deposit smart contract.
 
@@ -954,12 +954,12 @@ Public
 **Parameters**
 
 1. address _dataManager - The address of the DataManager.sol smart contract.
-2. bytes32 _blockchainActionId - The blockchain action Id
-3. address pptAddress - The address of the Populous token smart contract 
-4. bytes32 accountId - The account Id of the client
-5. address depositContract - The address of the client's deposit smart contract 
-6. address to - The wallet to send PPT to
-7. uint amount - The amount to withdraw
+2. bytes32 _blockchainActionId - The blockchain action Id.
+3. address pptAddress - The address of the Populous token smart contract. 
+4. bytes32 accountId - The account Id of the client.
+5. address depositContract - The address of the client's deposit smart contract.
+6. address to - The wallet to send PPT to.
+7. uint amount - The amount to withdraw.
 
 **Returns**
 
