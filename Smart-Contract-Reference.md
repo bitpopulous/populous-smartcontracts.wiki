@@ -56,6 +56,7 @@
   * [getProviderByUserId()](#getproviderbyuserid)
   * [getVersion()](#getblockchainactioniddata)
 
+
 * [PopulousToken.sol](#populoustokensol)
   * [PopulousToken()](#populoustoken)
   * [faucet()](#faucet)
@@ -682,93 +683,10 @@ none
 ***
 
 
-
-### **insertBlock**
-
-```js
-function insertBlock(
-  bytes32 _blockchainActionId,
-  bytes32 _crowdsaleId, 
-  bytes32 _invoiceId, 
-  bytes _ipfsHash,
-  bytes _awsHash,
-  bytes32 _dataType
-)
-```
-
-Creates a new document record for a crowdsale.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-msg.sender should be the same with the address of `server`.
-
-**Parameters**
-
-1. bytes32 _blockchainActionId - The blockchain action Id
-2. bytes32 _crowdsaleId - The id of the crowdsale
-3. bytes32 _invoiceId - The invoice id
-4. bytes _ipfsHash - The 46 length hash for a crowdsale documentation stored on ipfs
-5. bytes _awsHash - The aws hash of a crowdsale documentation stored on aws
-6. bytes32 _dataType - The data type of the crowdsale documentation
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-
-
-
-
-### **insertSource**
-
-```js
-function insertSource(
-  bytes32 _crowdsaleId, 
-  bytes _dataHash, 
-  bytes32 _dataSource, 
-  bytes32 _dataType
-)
-```
-
-Creates a new document record for a crowdsale.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-There should be an existing crowdsale record or block inserted using the `insertBlock()` function.
-
-**Parameters**
-
-1. bytes32 _crowdsaleId - The id of the crowdsale
-2. bytes _dataHash - The hash for a crowdsale documentation
-3. bytes _dataSource - The data source
-4. bytes32 _dataType - The data type of the crowdsale documentation
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
 ### **createAddress**
 
 ```js
-function createAddress(bytes32 _blockchainActionId, bytes32 clientId)
+function createAddress(address _dataManager, bytes32 _blockchainActionId, bytes32 clientId)
 ```
 
 This method creates a new `deposit smart contract address` for a client. The address is derived after deploying a deposit contract linked to a client Id.
@@ -784,8 +702,9 @@ none
 
 **Parameters**
 
-1. bytes32 _blockchainActionId - The blockchain action Id
-2. bytes32 clientId - The client id for which a deposit contract is created.
+1. address _dataManager - The address of the DataManager.sol smart contract.
+2. bytes32 _blockchainActionId - The blockchain action Id
+3. bytes32 clientId - The client id for which a deposit contract is created.
 
 **Returns**
 
@@ -800,6 +719,7 @@ none
 
 ```js
 function createCurrency(
+  address _dataManager,
   bytes32 _blockchainActionId,
   bytes32 _tokenName,
   uint8 _decimalUnits,
@@ -819,10 +739,100 @@ msg.sender should be the same with the address of `server`.
 
 **Parameters**
 
-1. bytes32 _blockchainActionId - The blockchain action Id
-2. bytes32 _tokenName - The name of the currency.
-3. uint8 _decimalUnits - The number of decimals the currency has.
-4. bytes32 _tokenSymbol - The currency symbol, e.g, GBP.
+1. address _dataManager - The address of the DataManager.sol smart contract.
+2. bytes32 _blockchainActionId - The blockchain action Id
+3. bytes32 _tokenName - The name of the currency.
+4. uint8 _decimalUnits - The number of decimals the currency has.
+5. bytes32 _tokenSymbol - The currency symbol, e.g, GBP.
+
+**Returns**
+
+none
+
+**Example**
+
+***
+
+
+### **addInvoice**
+
+```js
+function addInvoice(
+  address _dataManager, 
+  bytes32 _blockchainActionId, 
+  bytes32 _providerUserId, 
+  bytes2 _invoiceCountryCode, 
+  bytes32 _invoiceCompanyNumber, 
+  bytes32 _invoiceCompanyName, 
+  bytes32 _invoiceNumber
+)
+```
+
+Add a new crowdsale invoice from an invoice provider to the platform  
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+1. msg.sender should be the same with the address of `server`.
+2. _dataManager must be a valid address.
+
+
+**Parameters**
+
+1. address _dataManager - The address of the DataManager.sol smart contract.
+2. bytes32 _blockchainActionId - The blockchain action Id
+3. bytes32 _providerUserId - The user id of the provider
+4. bytes32 _invoiceCompanyNumber - The providers company number
+5. bytes32 _invoiceCompanyName - The providers company name
+6. bytes2 _invoiceCountryCode - The providers country code
+7. bytes32 _invoiceNumber - The invoice identification number
+
+
+**Returns**
+
+none
+
+**Example**
+
+***
+
+
+### **addProvider**
+
+```js
+function addProvider(
+  address _dataManager, 
+  bytes32 _blockchainActionId, 
+  bytes32 _userId,
+  bytes32 _companyNumber, 
+  bytes32 _companyName, 
+  bytes2 _countryCode
+)
+```
+
+Adds an invoice provider to dataManager.sol.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+1. msg.sender should be the same with the address of `server`.
+2. _dataManager must be a valid address.
+
+
+**Parameters**
+
+1. address _dataManager - The address of the DataManager.sol smart contract.
+2. bytes32 _blockchainActionId - The blockchain action Id
+3. bytes32 _userId - The user id of the provider
+4. bytes32 _companyNumber - The providers company number
+5. bytes32 _companyName - The providers company name
+6. bytes2 _countryCode - The providers country code
 
 **Returns**
 
@@ -834,11 +844,90 @@ none
 
 
 
-
-### **withdrawPPT**
+### **upgradeCurrency**
 
 ```js
-function withdrawPPT(
+function upgradeCurrency(
+  address _dataManager,
+  bytes32 _blockchainActionId, 
+  address _currencyAddress, 
+  bytes32 _tokenSymbol
+)
+```
+
+Updates dataManager.sol with a previously created token/currency.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+1. msg.sender should be the same with the address of `server`.
+2. currency at _currencyAddress should have name and symbol.
+3. symbol at _currencyAddress should match the _tokenSymbol parameter.
+
+
+**Parameters**
+
+1. address _dataManager - The address of the DataManager.sol smart contract.
+2. bytes32 _blockchainActionId - The blockchain action Id
+3. bytes32 _currencyAddress - The address of the currency token smart contract.
+4. bytes32 _tokenSymbol - The currency symbol, e.g, GBP.
+
+**Returns**
+
+none
+
+**Example**
+
+***
+
+
+### **upgradeCurrency**
+
+```js
+function upgradeDepositAddress(
+  address _dataManager,
+  bytes32 _blockchainActionId, 
+  bytes32 _clientId, 
+  address _depositContract
+)
+```
+
+Updates dataManager.sol with a previously created client's populous token deposit smart contract.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+1. msg.sender should be the same with the address of `server`.
+2. _dataManager must be a valid address.
+
+
+**Parameters**
+
+1. address _dataManager - The address of the DataManager.sol smart contract.
+2. bytes32 _blockchainActionId - The blockchain action Id
+3. bytes32 _clientId - The client Id to upgrade.
+4. bytes32 _depositContract - The address of the client's deposit smart contract.
+
+**Returns**
+
+none
+
+**Example**
+
+***
+
+
+### **withdrawERC20**
+
+```js
+function withdrawERC20(
+  address _dataManager,
   bytes32 _blockchainActionId,
   address pptAddress, 
   bytes32 accountId, 
@@ -860,12 +949,13 @@ msg.sender should be the same with the address of server.
 
 **Parameters**
 
-1. bytes32 _blockchainActionId - The blockchain action Id
-2. address pptAddress - The address of the Populous token contract 
-3. bytes32 accountId - The account Id of the client
-4. address depositContract - The address of the client's deposit contract 
-5. address to - The wallet to send PPT to
-6. uint amount - The amount to withdraw
+1. address _dataManager - The address of the DataManager.sol smart contract.
+2. bytes32 _blockchainActionId - The blockchain action Id
+3. address pptAddress - The address of the Populous token smart contract 
+4. bytes32 accountId - The account Id of the client
+5. address depositContract - The address of the client's deposit smart contract 
+6. address to - The wallet to send PPT to
+7. uint amount - The amount to withdraw
 
 **Returns**
 
@@ -874,67 +964,28 @@ none
 **Example**
 
 ***
-
-
-
-
-
-### **importPokens**
-
-```js
-function importPokens(
-  bytes32 _blockchainActionId,
-  bytes32 currency, 
-  address from, 
-  bytes32 accountId
-)
-```
-
-Allows a poken owner to import the pokens. This will destroy the pokens from their wallet using the `destroyFrom()` method.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-1. msg.sender should be the same with the address of server.
-2. The currency must exist.
-3. The balance of the address from should be greater than zero.
-
-**Parameters**
-
-1. bytes32 _blockchainActionId - The blockchain action Id
-2. bytes32 currency - The currency symbol
-3. address from - The address to import and destroy the pokens from.
-4. bytes32 accountId - The client's Id
-
-**Returns**
-
-none
-
-**Example**
-
-***
-
-
-
-
 
 
 ### **withdrawPoken**
 
 ```js
 function withdrawPoken(
-  bytes32 _blockchainActionId,
-  bytes32 accountId, 
+  address _dataManager, 
+  bytes32 _blockchainActionId, 
+  bytes32 currency, 
+  uint amount,
+  address from, 
   address to, 
-  uint amount, 
-  bytes32 currency
+  bytes32 accountId, 
+  uint inCollateral,
+  address pptAddress, 
+  uint pptFee, 
+  address adminExternalWallet, 
+  bool toBank
 )
 ```
 
-Mints and transfers an amount of pokens to the wallet - address `to`.
+Mints and transfers an amount of pokens to the wallet - address `to` OR destroys an amount of tokens from the wallet - address `from` when a client wants to withdraw their pokens to bank.
 
 **Accessibility**
 
@@ -944,14 +995,22 @@ Public
 
 1. msg.sender should be the same with the address of `server`.
 2. The currency must exist.
+3. The balance of the address from should be greater than zero.
 
 **Parameters**
 
-1. bytes32 _blockchainActionId - The blockchain action Id
-2. bytes32 currency - The currency symbol
-3. address to - The address to transfer the pokens to.
-4. bytes32 accountId - The client's Id
-5. uint amount - The amount of pokens to mint and transfer to address to.
+1. address _dataManager - The address of the DataManager.sol smart contract.
+2. bytes32 _blockchainActionId - The blockchain action Id.
+3. uint amount - The amount of pokens to withdraw.
+4. bytes32 currency - The currency symbol.
+5. address to - The address to transfer the pokens to.
+6. address from - The address to import and destroy the pokens from.
+7. bytes32 accountId - The client's Id.
+8. uint inCollateral - The amount of ppt tokens owned by the client and held in collateral.
+9. address pptAddress - The address of the populous token smart contract.
+10. uint pptFee - The amount of populous tokens the client will be charged for the withdrawal transaction.
+11. address adminExternalWallet - The wallet of the platform admin which will take the ppt fee.
+12. bool toBank - boolean true or false value to indicate withdrawal to bank or not.
 
 **Returns**
 
@@ -961,6 +1020,9 @@ none
 
 ***
 
+
+
+# **DataManager.sol**
 
 
 ### **setBlockchainActionData**
@@ -1211,77 +1273,6 @@ None
 ***
 
 
-
-
-
-### **getRecord**
-
-```js
-function getRecord(bytes32 _crowdsaleId, uint documentIndex)
-```
-
-Gets an inserted crowdsale record/block at a particular index. 
-
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. bytes32 _crowdsaleId - The crowdsale Id
-2. uint documentIndex - The index of the documentation in a crowdsale block.
-
-
-**Returns**
-
-1. bytes32 invoiceId - The invoice Id for the crowdsale.
-2. bytes32 dataHash - The hash of the crowdsale documentation
-3. bytes32 dataSource - The source of the crowdsale documentation
-4. bytes32 dataType - The data type for the crowdsale documentation
-
-
-**Example**
-
-***
-
-
-
-
-### **getRecordDocumentIndexes**
-
-```js
-function getRecordDocumentIndexes(bytes32 _crowdsaleId)
-```
-
-Gets the total number of inserted crowdsale record/blocks for a particular crowdsale Id. 
-
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. bytes32 _crowdsaleId - The crowdsale Id
-
-
-**Returns**
-
-1. uint length - The number of crowdsale records for a crowdsale Id.
-
-
-**Example**
-
-***
 
 
 
