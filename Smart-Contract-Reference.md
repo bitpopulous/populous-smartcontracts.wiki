@@ -698,6 +698,8 @@ Public
 
 **Conditions**
 
+_dataManager must be a valid address.
+
 none
 
 **Parameters**
@@ -735,7 +737,8 @@ Public
 
 **Conditions**
 
-msg.sender should be the same with the address of `server`.
+1. msg.sender should be the same with the address of `server`.
+2. _dataManager must be a valid address.
 
 **Parameters**
 
@@ -866,7 +869,7 @@ Public
 1. msg.sender should be the same with the address of `server`.
 2. currency at _currencyAddress should have name and symbol.
 3. symbol at _currencyAddress should match the _tokenSymbol parameter.
-
+4. _dataManager must be a valid address.
 
 **Parameters**
 
@@ -884,7 +887,7 @@ none
 ***
 
 
-### **upgradeCurrency**
+### **upgradeDepositAddress**
 
 ```js
 function upgradeDepositAddress(
@@ -945,7 +948,8 @@ Public
 
 **Conditions**
 
-msg.sender should be the same with the address of server.
+1. msg.sender should be the same with the address of `server`.
+2. _dataManager must be a valid address.
 
 **Parameters**
 
@@ -996,6 +1000,7 @@ Public
 1. msg.sender should be the same with the address of `server`.
 2. The currency must exist.
 3. The balance of the address from should be greater than zero.
+4. _dataManager must be a valid address.
 
 **Parameters**
 
