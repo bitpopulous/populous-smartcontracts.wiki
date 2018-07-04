@@ -1030,6 +1030,82 @@ none
 # **DataManager.sol**
 
 
+
+### **DataManager**
+
+```js
+function DataManager(
+  address _accessManager,
+  uint256 _version
+)
+```
+
+Constructor method called when contract is deployed and contract instance is created on the blockchain.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address _accessManager - The address of access manager.
+2. uint256 _version - The version number of the DataManager.sol smart contract.
+
+**Returns**
+
+none
+
+**Example**
+
+***
+
+
+
+### **setDepositAddress**
+
+```js
+function setDepositAddress(
+  bytes32 _blockchainActionId, 
+  address _depositAddress, 
+  bytes32 _clientId
+) 
+
+```
+
+Attaches a set of blockchain action data to a blockchain action id.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 _blockchainActionId - The blockchain action Id.
+2. address _depositAddress - The client's deposit smart contract address.
+3. bytes32 _clientId - The client/account Id.
+
+
+**Returns**
+
+none
+
+**Example**
+
+***
+
+
+
+
+
+
 ### **setBlockchainActionData**
 
 ```js
