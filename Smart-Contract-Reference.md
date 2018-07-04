@@ -704,7 +704,7 @@ none
 
 **Parameters**
 
-1. address _dataManager - The address of the DataManager.sol smart contract.
+1. address _dataManager - The address of the `DataManager.sol` smart contract.
 2. bytes32 _blockchainActionId - The blockchain action Id.
 3. bytes32 clientId - The client id for which a deposit contract is created. 
 
@@ -742,7 +742,7 @@ Public
 
 **Parameters**
 
-1. address _dataManager - The address of the DataManager.sol smart contract.
+1. address _dataManager - The address of the `DataManager.sol` smart contract.
 2. bytes32 _blockchainActionId - The blockchain action Id.
 3. bytes32 _tokenName - The name of the currency. 
 4. uint8 _decimalUnits - The number of decimals the currency has.
@@ -785,7 +785,7 @@ Public
 
 **Parameters**
 
-1. address _dataManager - The address of the DataManager.sol smart contract.
+1. address _dataManager - The address of the `DataManager.sol` smart contract.
 2. bytes32 _blockchainActionId - The blockchain action Id.
 3. bytes32 _providerUserId - The user id of the provider.
 4. bytes32 _invoiceCompanyNumber - The providers company number.
@@ -816,7 +816,7 @@ function addProvider(
 )
 ```
 
-Adds an invoice provider to dataManager.sol.
+Adds an invoice provider to `DataManager.sol`.
 
 **Accessibility**
 
@@ -830,7 +830,7 @@ Public
 
 **Parameters**
 
-1. address _dataManager - The address of the DataManager.sol smart contract.
+1. address _dataManager - The address of the `DataManager.sol` smart contract.
 2. bytes32 _blockchainActionId - The blockchain action Id.
 3. bytes32 _userId - The user id of the provider.
 4. bytes32 _companyNumber - The providers company number.
@@ -858,7 +858,7 @@ function upgradeCurrency(
 )
 ```
 
-Updates dataManager.sol with a previously created token/currency.
+Updates `DataManager.sol` with a previously created token/currency.
 
 **Accessibility**
 
@@ -873,7 +873,7 @@ Public
 
 **Parameters**
 
-1. address _dataManager - The address of the DataManager.sol smart contract.
+1. address _dataManager - The address of the `DataManager.sol` smart contract.
 2. bytes32 _blockchainActionId - The blockchain action Id.
 3. bytes32 _currencyAddress - The address of the currency token smart contract.
 4. bytes32 _tokenSymbol - The currency symbol, e.g, GBP.
@@ -898,7 +898,7 @@ function upgradeDepositAddress(
 )
 ```
 
-Updates dataManager.sol with a previously created client's populous token deposit smart contract.
+Updates `DataManager.sol` with a previously created client's populous token deposit smart contract.
 
 **Accessibility**
 
@@ -912,7 +912,7 @@ Public
 
 **Parameters**
 
-1. address _dataManager - The address of the DataManager.sol smart contract.
+1. address _dataManager - The address of the `DataManager.sol` smart contract.
 2. bytes32 _blockchainActionId - The blockchain action Id.
 3. bytes32 _clientId - The client Id to upgrade.
 4. bytes32 _depositContract - The address of the client's deposit smart contract.
@@ -953,7 +953,7 @@ Public
 
 **Parameters**
 
-1. address _dataManager - The address of the DataManager.sol smart contract.
+1. address _dataManager - The address of the `DataManager.sol` smart contract.
 2. bytes32 _blockchainActionId - The blockchain action Id.
 3. address pptAddress - The address of the Populous token smart contract. 
 4. bytes32 accountId - The account Id of the client.
@@ -1004,7 +1004,7 @@ Public
 
 **Parameters**
 
-1. address _dataManager - The address of the DataManager.sol smart contract.
+1. address _dataManager - The address of the `DataManager.sol` smart contract.
 2. bytes32 _blockchainActionId - The blockchain action Id.
 3. uint amount - The amount of pokens to withdraw.
 4. bytes32 currency - The currency symbol.
@@ -1053,7 +1053,7 @@ none
 **Parameters**
 
 1. address _accessManager - The address of access manager.
-2. uint256 _version - The version number of the DataManager.sol smart contract.
+2. uint256 _version - The version number of the `DataManager.sol` smart contract.
 
 **Returns**
 
@@ -1639,7 +1639,7 @@ none
 function getVersion()
 ```
 
-Gets the version number of the DataManager.sol smart contract.
+Gets the version number of the `DataManager.sol` smart contract.
 
 **Accessibility**
 
@@ -1655,7 +1655,7 @@ none
 
 **Returns**
 
-1. uint256 _version - The version number of the DataManager.sol smart contract.
+1. uint256 _version - The version number of the `DataManager.sol` smart contract.
 
 **Example**
 
