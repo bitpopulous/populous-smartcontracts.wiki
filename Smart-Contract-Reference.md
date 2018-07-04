@@ -1102,10 +1102,6 @@ none
 ***
 
 
-
-
-
-
 ### **setBlockchainActionData**
 
 ```js
@@ -1114,7 +1110,8 @@ function setBlockchainActionData(
   bytes32 currency, 
   uint amount, 
   bytes32 accountId, 
-  address to
+  address to,
+  uint pptFee
 ) 
 
 ```
@@ -1136,7 +1133,7 @@ none
 3. uint amount - The token amount
 4. bytes32 accountId - The client/account Id
 5. address to - A wallet or contract address on the Ethereum blockchain network
-
+6. uint pptFee - The amount of populous tokens charged as fees for the blockchain transaction
 
 **Returns**
 
@@ -1147,6 +1144,161 @@ none
 ***
 
 
+
+### **setCurrency**
+
+```js
+function setCurrency(
+  bytes32 _blockchainActionId, 
+  bytes32 _currencyAddress, 
+  bytes32 _currencySymbol
+) 
+
+```
+
+Attaches a set of blockchain action data to a blockchain action id.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 _blockchainActionId - The blockchain action Id
+2. bytes32 _currencyAddress - The smart contract address of the currency/token on the blockchain
+3. bytes32 _currencySymbol - The currency/token symbol
+
+**Returns**
+
+none
+
+**Example**
+
+***
+
+
+
+### **upgradeDepositAddress**
+
+```js
+function upgradeDepositAddress(
+  bytes32 _blockchainActionId, 
+  bytes32 _clientId,
+  address _depositContract, 
+) 
+
+```
+
+Attaches a set of blockchain action data to a blockchain action id.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 _blockchainActionId - The blockchain action Id.
+2. bytes32 _clientId - The client/account Id.
+3. address _depositContract - The client's deposit smart contract address.
+
+**Returns**
+
+none
+
+**Example**
+
+***
+
+
+
+### **setInvoice**
+
+```js
+function setInvoice(
+  bytes32 _blockchainActionId, 
+  bytes32 _providerUserId, 
+  bytes2 _invoiceCountryCode, 
+  bytes32 _invoiceCompanyNumber, 
+  bytes32 _invoiceCompanyName, 
+  bytes32 _invoiceNumber 
+) 
+
+```
+
+Attaches a set of blockchain action data to a blockchain action id.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 _blockchainActionId - The blockchain action Id.
+2. bytes32 _providerUserId - The providers user id.
+3. bytes2 _invoiceCountryCode - The country code of the provider.
+4. bytes32 _invoiceCompanyNumber - The providers company number.
+5. bytes32 _invoiceCompanyName - The providers company name.
+6. bytes32 _invoiceNumber - The invoice number.
+
+**Returns**
+
+none
+
+**Example**
+
+***
+
+
+### **setProvider**
+
+```js
+function setProvider(
+  bytes32 _blockchainActionId, 
+  bytes32 _userId, 
+  bytes32 _companyNumber, 
+  bytes32 _companyName, 
+  bytes2 _countryCode
+) 
+
+```
+
+Attaches a set of blockchain action data to a blockchain action id.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 _blockchainActionId - The blockchain action Id.
+2. bytes32 _userId - The providers user id.
+3. bytes32 _companyNumber - The providers company number.
+4. bytes32 _companyName - The providers company name.
+5. bytes32 _countryCode - The country code of the provider.
+
+**Returns**
+
+none
+
+**Example**
+
+***
 
 
 ### **getBlockInvoiceId**
