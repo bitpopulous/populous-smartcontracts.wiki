@@ -1084,7 +1084,8 @@ Public
 
 **Conditions**
 
-none
+1. msg.sender should be the same with the address of `server` or `populous.sol` smart contract.
+2. The _blockchainActionId must not be used.
 
 **Parameters**
 
@@ -1124,7 +1125,8 @@ Public
 
 **Conditions**
 
-none
+1. msg.sender should be the same with the address of `server` or `populous.sol` smart contract.
+2. The _blockchainActionId must not be used.
 
 **Parameters**
 
@@ -1164,7 +1166,9 @@ Public
 
 **Conditions**
 
-none
+1. msg.sender should be the same with the address of `server` or `populous.sol` smart contract.
+2. The _blockchainActionId must not be used.
+3. The currency symbol and address should not have been already set in `DataManager.sol`.
 
 **Parameters**
 
@@ -1201,7 +1205,8 @@ Public
 
 **Conditions**
 
-none
+1. msg.sender should be the same with the address of `server` or `populous.sol` smart contract.
+2. The _blockchainActionId must not be used.
 
 **Parameters**
 
@@ -1241,7 +1246,8 @@ Public
 
 **Conditions**
 
-none
+1. msg.sender should be the same with the address of `server` or `populous.sol` smart contract.
+2. The _blockchainActionId must not be used.
 
 **Parameters**
 
@@ -1282,7 +1288,8 @@ Public
 
 **Conditions**
 
-none
+1. msg.sender should be the same with the address of `server` or `populous.sol` smart contract.
+2. The _blockchainActionId must not be used.
 
 **Parameters**
 
@@ -1299,40 +1306,6 @@ none
 **Example**
 
 ***
-
-
-### **getBlockInvoiceId**
-
-```js
-function getBlockInvoiceId(bytes32 _blockchainActionId) 
-
-```
-
-Returns a crowdsale invoice id attached to a blockchain action id.
-
-**Accessibility**
-
-Public
-
-**Conditions**
-
-none
-
-**Parameters**
-
-1. bytes32 _blockchainActionId - The blockchain action Id
-
-**Returns**
-
-1. bytes32 invoiceId - The invoice id
-
-
-**Example**
-
-***
-
-
-
 
 
 ### **getBlockchainActionIdData**
@@ -1358,18 +1331,15 @@ none
 
 **Returns**
 
-1. bytes32 currency - The currency symbol for a token
-2. uint amount - The token amount
-3. bytes32 accountId - The client's Id
-4. address to - A wallet or contract address on the Ethereum blockchain network
-
+1. bytes32 currency - The currency symbol for a token.
+2. uint amount - The token amount.
+3. bytes32 accountId - The client's Id.
+4. address to - A wallet or contract address on the Ethereum blockchain network.
+5. uint pptFee - The amount of populous token charged for the transaction.
 
 **Example**
 
 ***
-
-
-
 
 
 ### **getActionStatus**
@@ -1466,6 +1436,39 @@ none
 ***
 
 
+### **getCurrencyDetails**
+
+```js
+function getCurrencyDetails(
+  address _currencyAddress
+)
+```
+
+Gets the currency name, symbol and number of decimals of a created and deployed Ethereum currency/token.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address currency - The address of the currency smart contract.
+
+**Returns**
+
+1. bytes32 symbol - The currency symbol, e.g., GBP.
+2. bytes32 name - The currency name.
+3. uint8 _decimals - The number of decimal places for the token.
+
+**Example**
+
+***
+
+
 ### **getDepositAddress**
 
 ```js
@@ -1495,17 +1498,168 @@ none
 ***
 
 
-e. string conversion_rate - The conversion rate
+
+### **getClientIdWithDepositAddress**
+
+```js
+function getClientIdWithDepositAddress(address _depositContract)
+```
+
+Gets the client Id with the deposit smart contract address linked to a client Id.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. address _depositContract - The deposit smart contract linked to a client id.
 
 **Returns**
 
-None
+1. clientId - The client Id for which a deposit smart contract address has been created.
 
 **Example**
 
 ***
 
 
+
+### **getInvoice**
+
+```js
+function getInvoice(
+  bytes2 _invoiceCountryCode, 
+  bytes32 _invoiceCompanyNumber, 
+  bytes32 _invoiceNumber
+)
+```
+
+Gets the provider Id and the company name with the invoice details.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes2 _invoiceCountryCode - The country code of the invoice provider.
+2. bytes32 _invoiceCompanyNumber - The company number.
+3. bytes32 _invoiceNumber - The invoice number.
+
+**Returns**
+
+1. bytes32 providerUserId - The invoice provider user Id.
+2. bytes32 invoiceCompanyName - The invoice company name.
+
+**Example**
+
+***
+
+
+### **getProviderByCountryCodeCompanyNumber**
+
+```js
+function getProviderByCountryCodeCompanyNumber(
+  bytes2 _providerCountryCode, 
+  bytes32 _providerCompanyNumber, 
+)
+```
+
+Gets the invoice provider using the country code and company number.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes2 _providerCountryCode - The country code of the invoice provider.
+2. bytes32 _providerCompanyNumber - The company number.
+
+**Returns**
+
+1. bytes32 providerId - The invoice provider user Id.
+2. bytes32 companyName - The invoice company name.
+
+**Example**
+
+***
+
+
+
+### **getProviderByUserId**
+
+```js
+function getProviderByUserId(
+  bytes32 _providerUserId 
+)
+```
+
+Gets the invoice provider using the provider user Id.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+1. bytes32 _providerUserId - The provider user Id.
+
+**Returns**
+
+1. bytes32 providerId - The invoice provider user Id.
+2. bytes32 companyName - The invoice company name.
+3. bytes32 countryNumber - The invoice provider country number.
+
+**Example**
+
+***
+
+
+### **getVersion**
+
+```js
+function getVersion()
+```
+
+Gets the version number of the DataManager.sol smart contract.
+
+**Accessibility**
+
+Public
+
+**Conditions**
+
+none
+
+**Parameters**
+
+none
+
+**Returns**
+
+1. uint256 _version - The version number of the DataManager.sol smart contract.
+
+**Example**
+
+***
 
 
 
