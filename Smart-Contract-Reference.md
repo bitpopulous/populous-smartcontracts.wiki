@@ -1076,7 +1076,7 @@ function setDepositAddress(
 
 ```
 
-Attaches a set of blockchain action data to a blockchain action id.
+Attaches a deposit smart contract address to a client id.
 
 **Accessibility**
 
@@ -1158,7 +1158,7 @@ function setCurrency(
 
 ```
 
-Attaches a set of blockchain action data to a blockchain action id.
+Attaches a currency smart contract address to the currency symbol at the smart contract address.
 
 **Accessibility**
 
@@ -1197,7 +1197,7 @@ function upgradeDepositAddress(
 
 ```
 
-Attaches a set of blockchain action data to a blockchain action id.
+Attaches a deposit smart contract address to a client Id.
 
 **Accessibility**
 
@@ -1238,7 +1238,7 @@ function setInvoice(
 
 ```
 
-Attaches a set of blockchain action data to a blockchain action id.
+Adds an invoice from an invoice provider.
 
 **Accessibility**
 
@@ -1248,6 +1248,7 @@ Public
 
 1. msg.sender should be the same with the address of `server` or `populous.sol` smart contract.
 2. The _blockchainActionId must not be used.
+3. There must be no invoice with the same country code, company number and invoice number linked to the same provider user Id and company name.
 
 **Parameters**
 
@@ -1280,7 +1281,7 @@ function setProvider(
 
 ```
 
-Attaches a set of blockchain action data to a blockchain action id.
+Adds a new invoice provider.
 
 **Accessibility**
 
@@ -1290,6 +1291,7 @@ Public
 
 1. msg.sender should be the same with the address of `server` or `populous.sol` smart contract.
 2. The _blockchainActionId must not be used.
+3. There must not be an existing provider with the same user Id.
 
 **Parameters**
 
